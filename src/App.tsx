@@ -19,7 +19,15 @@ export const App: React.FC = () => {
   useEffect(() => {
     // Pinned chapters measure the page once everything has mounted. ScrollTrigger handles
     // resizes itself, so there is no resize listener here.
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 150)
+    const timer = setTimeout(() => {
+      // Triggers are measured in page order, so pin spacing above a section is counted before it
+      ScrollTrigger.sort()
+      ScrollTrigger.refresh()
+      // A link straight to a section (/#payments) is followed by the browser before the pinned film has made the
+      // page tall, so it lands at the top. Go there again now that the page has its full height.
+      const target = window.location.hash.length > 1 ? document.getElementById(window.location.hash.slice(1)) : null
+      if (target && window.scrollY === 0) target.scrollIntoView()
+    }, 150)
     return () => clearTimeout(timer)
   }, [])
 
