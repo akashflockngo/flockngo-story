@@ -139,3 +139,12 @@ body {
 .btn-quiet-light:hover { border-color: var(--color-ink); }
 
 .btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; border-radius: 0.625rem; }
+
+/* Text link with a real underline: used instead of arrow-buttons */
+.link-under {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  font-weight: 600;
+}
+.link-under:hover { text-decoration-thickness: 2px; }
