@@ -1159,3 +1159,62 @@ function successScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a, { time: MEMBER_TIME })
   bottomNav(c, 'Activities', '')
 }
+
+/** After paying: the order is Paid and the activity's details are all in one place */
+function joinedScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const maxScroll = Math.max(0, (measured.joined || 1000) - 612)
+  const scroll = maxScroll * curve(st, [[0, 0], [0.25, 0], [0.8, 1], [1, 1]])
+  measured.joined = viewport(c, 100, 712, scroll, () => {
+    let y = 112
+    backLink(c, 'My orders', y)
+    txt(c, ACTIVITY, 18, y + 70, 28, INK, 800)
+    const pw = statusPill(c, 'Paid', 18, y + 84, SUCCESS, '#EAF6E7')
+    statusPill(c, 'Joined', 18 + pw + 8, y + 84, ORANGE_DK, '#FFF1E3')
+    y += 124
+    // order card
+    card(c, 14, y, 332, 196, 22)
+    txt(c, 'Your order', 32, y + 36, 17, INK, 800)
+    const rows: Array<[string, string]> = [['Ordered by', 'Asha Patil'], ['Entry × 1', PRICE], ['Paid', PRICE], ['Paid with', 'UPI']]
+    rows.forEach(([k, v], i) => {
+      const ry = y + 68 + i * 30
+      txt(c, k, 32, ry, 13, MUTED, 500)
+      txt(c, v, 328, ry, 13, INK, 600, 'right')
+    })
+    c.fillStyle = LINE
+    c.fillRect(32, y + 164, 296, 1)
+    txt(c, 'Status', 32, y + 186, 13, MUTED, 500)
+    txt(c, 'Paid', 328, y + 186, 13, SUCCESS, 700, 'right')
+    y += 212
+    // activity card
+    card(c, 14, y, 332, 186, 22)
+    infoRow(c, 'calendar', 'Starts', WHEN, 30, y + 16)
+    infoRow(c, 'pin', 'Meeting point', WHERE, 30, y + 58)
+    infoRow(c, 'people', '7 going', 'Max participants 20', 30, y + 100)
+    infoRow(c, 'person', 'Organiser', 'Rohan Mehta', 30, y + 142)
+    y += 208
+    txt(c, 'Inside this activity', 18, y + 10, 19, INK, 800)
+    y += 26
+    const inside: Array<[IconKind, string, string]> = [
+      ['megaphone', 'Updates', 'Reporting time: meet at the base at 5:30 AM.'],
+      ['bars', 'Polls', 'Breakfast after? Answer by Friday.'],
+      ['people', 'Member dashboard', 'Who is going and who has paid'],
+    ]
+    inside.forEach(([ic, t, d], i) => {
+      const ry = y + i * 70
+      card(c, 14, ry, 332, 60, 16)
+      c.beginPath()
+      c.arc(42, ry + 30, 16, 0, Math.PI * 2)
+      c.fillStyle = PEACH
+      c.fill()
+      icon(c, ic, 42, ry + 30, 15, ORANGE_DK, 1.5)
+      txt(c, t, 68, ry + 26, 14, INK, 700)
+      txt(c, d, 68, ry + 44, 11.5, MUTED, 500)
+      icon(c, 'chevR', 326, ry + 30, 11, MUTED, 1.6)
+    })
+    return y + 3 * 70 + 16
+  })
+  appHeader(c, a, { time: MEMBER_TIME })
+  bottomNav(c, 'Activities', '')
+}
