@@ -1,5 +1,8 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { BRAND_CONFIG } from '../config/brand'
+import { gsap } from '../config/gsap'
+import { useReveal, REVEAL_START } from '../hooks/useReveal'
+import { RevealWords } from '../components/RevealWords'
 
 /** Tools inside every activity, described the way the app describes them */
 const BEFORE = [
@@ -18,8 +21,10 @@ const AFTER = [
 
 const List: React.FC<{ title: string; items: ReadonlyArray<readonly [string, string]> }> = ({ title, items }) => (
   <div>
-    <h3 className="text-sm font-semibold text-link">{title}</h3>
-    <dl className="mt-3 border-t border-line">
+    <h3 className="text-sm font-semibold text-link" data-reveal>
+      {title}
+    </h3>
+    <dl className="mt-3 border-t border-line" data-reveal="stagger">
       {items.map(([k, v]) => (
         <div key={k} className="py-4 border-b border-line">
           <dt className="font-semibold">{k}</dt>
@@ -31,10 +36,27 @@ const List: React.FC<{ title: string; items: ReadonlyArray<readonly [string, str
 )
 
 export const EngagementSection: React.FC = () => {
+  const ref = useRef<HTMLElement | null>(null)
+  useReveal(ref, (section) => {
+    const frame = section.querySelector('.eg-frame')
+    const photo = section.querySelector('.eg-photo')
+    // The photo opens upward like a curtain, settling from a slight zoom
+    gsap
+      .timeline({ scrollTrigger: { trigger: frame, start: REVEAL_START, once: true } })
+      .fromTo(frame, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut' })
+      .from(photo, { scale: 1.25, duration: 1.8, ease: 'power3.out' }, 0)
+    // then drifts a little as the section scrolls past
+    gsap.fromTo(
+      photo,
+      { yPercent: -4 },
+      { yPercent: 4, ease: 'none', scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true } },
+    )
+  })
+
   return (
-    <section id="engagement" className="relative bg-paper text-ink">
+    <section id="engagement" ref={ref} className="relative bg-paper text-ink">
       <div className="grid lg:grid-cols-2">
-        <div className="relative min-h-[22rem] sm:min-h-[28rem] lg:min-h-full">
+        <div className="eg-frame relative overflow-hidden min-h-[22rem] sm:min-h-[28rem] lg:min-h-full">
           <img
             src={BRAND_CONFIG.assets.memories}
             alt="A group of friends raising cups on a mountain top at sunset"
@@ -42,14 +64,16 @@ export const EngagementSection: React.FC = () => {
             height={896}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="eg-photo absolute inset-x-0 -top-[4%] w-full h-[108%] object-cover"
           />
         </div>
 
         <div className="px-5 sm:px-8 lg:px-16 xl:px-20 py-20 sm:py-24 lg:py-32">
           <div className="max-w-xl">
-            <h2 className="t-h2">The activity doesn’t end at sign-up.</h2>
-            <p className="t-lead text-ink-soft mt-6">
+            <h2 className="t-h2" data-reveal="words">
+              <RevealWords text="The activity doesn’t end at sign-up." />
+            </h2>
+            <p className="t-lead text-ink-soft mt-6" data-reveal>
               Before the day, on the day and after it, everything about an activity stays on its page: for organisers
               and for everyone who joined.
             </p>
