@@ -36,3 +36,18 @@ npm run preview    # serve dist/ at http://localhost:4173/
 | `vercel.json` | Security headers (CSP and others) and caching for the deployed site |
 
 All names, places and amounts in the film are sample data.
+
+## Security notes
+
+- No third-party requests at runtime: the Inter font is bundled (`@fontsource-variable/inter`), and there are no
+  analytics or external scripts. That is what lets the Content Security Policy in `vercel.json` stay strict
+  (`script-src 'self'`, `style-src 'self'`, no `unsafe-inline` or `unsafe-eval`).
+- If you add an external script, font, image host or API, add its origin to the matching CSP directive in
+  `vercel.json`, or the browser will block it.
+- Every link that opens a new tab uses `rel="noopener noreferrer"`.
+- The page collects no data and has no forms; the payment screens in the film are drawings, not a checkout.
+
+## Deploy
+
+Deployed as a static site on Vercel (`npm run build`, output `dist/`). `vercel.json` applies the headers. On another
+host, set the same response headers there.
