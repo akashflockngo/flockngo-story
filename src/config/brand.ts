@@ -31,6 +31,9 @@ export const BRAND_CONFIG = {
     heroTrek: '/images/story/activity-participation.webp',
     memories: '/images/story/community-memories.webp',
     campfire: '/images/story/closing-brand.webp',
+    // Same photos at two widths (both 1376 x 768 originals, 16:9); the browser picks by screen width
+    heroTrekSet: '/images/story/activity-participation-768.webp 768w, /images/story/activity-participation.webp 1376w',
+    campfireSet: '/images/story/closing-brand-768.webp 768w, /images/story/closing-brand.webp 1376w',
   },
 
   navigation: [
