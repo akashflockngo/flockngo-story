@@ -93,3 +93,10 @@ function sampleKeys(p: number, out: number[]) {
     out[k - 1] = h00 * a[k] + h10 * h * m0 + h01 * b[k] + h11 * h * m1
   }
 }
+
+function canvasTex(c: HTMLCanvasElement, aniso: number, srgb = true) {
+  const t = new THREE.CanvasTexture(c)
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = aniso
+  return t
+}
