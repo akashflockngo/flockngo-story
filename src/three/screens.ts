@@ -681,3 +681,58 @@ function createScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a)
   bottomNav(c, 'Communities')
 }
+
+function scheduleScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const maxScroll = Math.max(0, (measured.schedule || 780) - 612)
+  const scroll = maxScroll * curve(st, [[0, 0], [0.6, 0], [0.85, 1], [1, 1]])
+  const name = typed(ACTIVITY, 0.06, 0.2, st)
+  const date = typed(DATE_TYPED, 0.24, 0.4, st)
+  const repeat = sm(0.44, 0.5, st)
+  const remind = sm(0.54, 0.6, st)
+  const pic = sm(0.64, 0.68, st)
+  const press = sm(0.88, 0.98, st)
+  measured.schedule = viewport(c, 100, 712, scroll, () => {
+    let y = 112
+    backLink(c, COMMUNITY, y)
+    txt(c, 'Schedule Activity', 18, y + 72, 30, INK, 800)
+    const c1 = y + 94
+    card(c, 14, c1, 332, 392, 22)
+    txt(c, 'What are you planning?', 32, c1 + 38, 19, INK, 800)
+    para(c, 'Members see it in the community’s calendar and can answer Yes or Maybe.', 32, c1 + 60, 296, 12.5, MUTED, 500, 17.5)
+    field(c, 32, c1 + 100, 296, 50, 'Name*', name, '', name.length > 0 && name.length < ACTIVITY.length ? 1 : 0)
+    field(c, 32, c1 + 160, 296, 50, 'Starts on*', date || 'dd-mm-yyyy', '', date.length > 0 && date.length < DATE_TYPED.length ? 1 : 0, { calendar: true })
+    field(c, 32, c1 + 220, 296, 50, 'Ends on (if later)', 'dd-mm-yyyy', '', 0, { calendar: true })
+    field(c, 32, c1 + 280, 296, 50, 'Repeats', repeat > 0.5 ? 'Every week' : 'Does not repeat', '', 0, { select: true })
+    txt(c, 'Remind members', 32, c1 + 358, 14, INK, 700)
+    txt(c, 'Send everyone a reminder before it starts.', 32, c1 + 376, 12, MUTED, 500)
+    toggle(c, 282, c1 + 345, remind)
+    txt(c, 'Picture', 32, c1 + 424, 14, INK, 700)
+    if (pic > 0.5) cover(c, 32, c1 + 436, 136, 42)
+    else {
+      dashedBox(c, 32, c1 + 436, 136, 42, 21)
+      icon(c, 'plus', 56, c1 + 457, 13, ORANGE_DK, 1.8)
+      txt(c, 'Add a picture', 104, c1 + 462, 12.5, ORANGE_DK, 700, 'center')
+    }
+    const by = c1 + 512
+    rr(c, 14, by, 92, 46, 14)
+    c.fillStyle = '#fff'
+    c.fill()
+    c.strokeStyle = FIELD
+    c.lineWidth = 1
+    c.stroke()
+    txt(c, 'Cancel', 60, by + 28, 12.5, INK, 700, 'center')
+    rr(c, 116, by, 112, 46, 14)
+    c.fillStyle = '#fff'
+    c.fill()
+    c.stroke()
+    txt(c, 'Schedule', 172, by + 21, 12.5, INK, 700, 'center')
+    txt(c, 'Activity', 172, by + 36, 12.5, INK, 700, 'center')
+    button(c, 292, by + 23, 108, 46, 'Activate', press, { size: 13.5 })
+    tap(c, 292, by + 23, clamp01((st - 0.88) / 0.12))
+    return by + 46 + 20
+  })
+  appHeader(c, a)
+  bottomNav(c, 'Communities')
+}
