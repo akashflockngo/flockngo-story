@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/*
+ * FlocknGo story site: design tokens.
+ * Colours and type come from the FlocknGo app itself (dev.flockngo.com), so the site and the
+ * product read as one brand: warm ink on a cool paper white, one orange for action.
+ */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Light chapters: the app's own surfaces */
+  --color-paper: #F7F6FC;
+  --color-card: #FFFFFF;
+  --color-ink: #191714;
+  --color-ink-soft: #3B3732;
+  --color-muted: #77716A;
+  --color-line: #E0D9CE;
+
+  /* Dark chapters: the same ink, deepened */
+  --color-night: #12110F;
+  --color-night-raised: #1C1A17;
+  --color-night-line: rgba(255, 255, 255, 0.12);
+  --color-night-text: #EDEAE4;
+  --color-night-muted: #A39C92;
+
+  /* Action and status, as used in the app */
+  --color-brand: #FF8000;
+  --color-brand-strong: #E67300;
+  --color-link: #C85800;
+  --color-success: #2F9E1F;
+  --color-danger: #D92D20;
+
+  /* WhatsApp's own colours, only where WhatsApp UI is shown */
+  --color-wa-bg: #0B141A;
+  --color-wa-bubble: #202C33;
+  --color-wa-head: #1F2C34;
+  --color-wa-text: #E9EDEF;
+  --color-wa-meta: #8696A0;
+  --color-wa-link: #00A884;
+}
+
+html {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+::selection {
+  background-color: rgba(255, 128, 0, 0.25);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
