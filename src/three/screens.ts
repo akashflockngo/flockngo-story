@@ -1342,3 +1342,69 @@ function brandScreen(c: Ctx, a: Assets) {
   const lines = ['A little less organising.', 'A lot more together.']
   lines.forEach((l, i) => txt(c, l, UW / 2, 392 + i * 26, 19, '#3B3732', 700, 'center'))
 }
+
+// ---------- screen state machine: scroll progress -> screen + local progress ----------
+/** Where each screen starts in the film's scroll progress (FilmSection's chapters line up with these) */
+export const STAGES: Array<{ id: string; from: number }> = [
+  { id: 'standby', from: 0 },
+  { id: 'login', from: 0.05 },
+  { id: 'home', from: 0.12 },
+  { id: 'create', from: 0.17 },
+  { id: 'schedule', from: 0.29 },
+  { id: 'lock', from: 0.4 },
+  { id: 'whatsapp', from: 0.465 },
+  { id: 'activityPage', from: 0.52 },
+  { id: 'order', from: 0.575 },
+  { id: 'razorpay', from: 0.655 },
+  { id: 'success', from: 0.725 },
+  { id: 'joined', from: 0.775 },
+  { id: 'community', from: 0.855 },
+  { id: 'brand', from: 0.935 },
+]
+
+export function paintScreen(ctx: Ctx, p: number, assets: Assets, _time: number) {
+  void _time
+  const draw = (i: number) => {
+    const s = STAGES[i]
+    const end = STAGES[i + 1]?.from ?? 1.2
+    const st = clamp01((p - s.from) / (end - s.from))
+    ctx.save()
+    ctx.scale(K, K)
+    ctx.beginPath()
+    ctx.rect(0, 0, UW, UH)
+    ctx.clip()
+    const twice = (fn: () => void, key: string) => {
+      if (!measured[key]) fn() // first call only measures page height
+      fn()
+    }
+    switch (s.id) {
+      case 'standby': standby(ctx); break
+      case 'login': loginScreen(ctx, assets, st); break
+      case 'home': twice(() => homeScreen(ctx, assets, st), 'home'); break
+      case 'create': twice(() => createScreen(ctx, assets, st), 'create'); break
+      case 'schedule': twice(() => scheduleScreen(ctx, assets, st), 'schedule'); break
+      case 'lock': lockScreen(ctx, st); break
+      case 'whatsapp': whatsappScreen(ctx, st); break
+      case 'activityPage': activityPage(ctx, assets, st); break
+      case 'order': orderScreen(ctx, assets, st); break
+      case 'razorpay': razorpayScreen(ctx, assets, st); break
+      case 'success': successScreen(ctx, assets, st); break
+      case 'joined': twice(() => joinedScreen(ctx, assets, st), 'joined'); break
+      case 'community': twice(() => communityScreen(ctx, assets, st), 'community'); break
+      default: brandScreen(ctx, assets)
+    }
+    ctx.restore()
+  }
+  let i = 0
+  while (i < STAGES.length - 1 && p >= STAGES[i + 1].from) i++
+  draw(i)
+  if (i < STAGES.length - 1) {
+    const t = sm(STAGES[i + 1].from - 0.012, STAGES[i + 1].from, p)
+    if (t > 0) {
+      ctx.save()
+      ctx.globalAlpha = t
+      draw(i + 1)
+      ctx.restore()
+    }
+  }
+}
