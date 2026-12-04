@@ -810,3 +810,96 @@ function lockScreen(c: Ctx, st: number) {
   c.fillStyle = '#fff'
   c.fill()
 }
+
+interface WaMsg {
+  lines: string
+  time: string
+  cta?: string
+}
+const WA_MSGS: WaMsg[] = [
+  { lines: `Hi Asha, this is to confirm that you’ve been added to ${COMMUNITY} by Rohan.\nYou can view the details in your FlocknGo account.`, time: '9:30' },
+  { lines: INVITE_TEXT, time: '9:36', cta: 'Join/View activity' },
+]
+
+/** WhatsApp chat with FlocknGo: the invitation, then a tap on "Join/View activity" */
+function whatsappScreen(c: Ctx, st: number) {
+  c.fillStyle = '#0B141A'
+  c.fillRect(0, 0, UW, UH)
+  const W = 270
+  const heights = WA_MSGS.map((m) => wrap(c, m.lines, W - 22, 13).length * 17.5 + 34 + (m.cta ? 42 : 0))
+  let y = 116
+  rr(c, 156, y, 48, 22, 8)
+  c.fillStyle = '#182229'
+  c.fill()
+  txt(c, 'Today', 180, y + 15, 11, '#8696A0', 500, 'center')
+  y += 38
+  const press = Math.sin(Math.PI * sm(0.5, 0.72, st))
+  WA_MSGS.forEach((m, i) => {
+    if (i === 1) {
+      // unread divider, as WhatsApp shows when you open a chat from a notification
+      rr(c, 0, y, UW, 24, 0)
+      c.fillStyle = 'rgba(32,44,51,0.75)'
+      c.fill()
+      txt(c, '1 unread message', 180, y + 16, 11.5, '#8696A0', 600, 'center')
+      y += 34
+    }
+    const h = heights[i]
+    const fresh = i === 1 ? sm(0, 0.12, st) : 1
+    c.save()
+    c.globalAlpha = fresh
+    rr(c, 12, y, W, h, 10)
+    c.fillStyle = '#202C33'
+    c.fill()
+    const ls = wrap(c, m.lines, W - 22, 13)
+    ls.forEach((l, k) => txt(c, l, 23, y + 21 + k * 17.5, 13, '#E9EDEF', 400))
+    txt(c, m.time, 12 + W - 10, y + 21 + ls.length * 17.5 + 2, 10, '#8696A0', 400, 'right')
+    if (m.cta) {
+      const ry = y + h - 42
+      if (press > 0) {
+        c.save()
+        rr(c, 12, ry, W, 42, 10)
+        c.clip()
+        c.fillStyle = `rgba(0,168,132,${0.18 * press})`
+        c.fillRect(12, ry, W, 42)
+        c.restore()
+      }
+      c.fillStyle = '#2A3942'
+      c.fillRect(22, ry, W - 20, 1)
+      icon(c, 'ext', 12 + W / 2 - 62, ry + 21, 13, '#00A884', 1.5)
+      txt(c, m.cta, 12 + W / 2 - 46, ry + 26, 13.5, '#00A884', 600)
+      tap(c, 12 + W / 2 + 10, ry + 21, clamp01((st - 0.46) / 0.3))
+    }
+    c.restore()
+    y += h + 10
+  })
+  // input bar
+  rr(c, 10, 712, 290, 44, 22)
+  c.fillStyle = '#1F2C34'
+  c.fill()
+  txt(c, 'Message', 44, 739, 14, '#8696A0', 400)
+  c.beginPath()
+  c.arc(326, 734, 22, 0, Math.PI * 2)
+  c.fillStyle = '#00A884'
+  c.fill()
+  // header
+  c.fillStyle = '#1F2C34'
+  c.fillRect(0, 0, UW, 100)
+  statusBar(c, true, '9:36')
+  icon(c, 'chevL', 22, 74, 14, '#E9EDEF', 2)
+  c.beginPath()
+  c.arc(58, 74, 18, 0, Math.PI * 2)
+  c.fillStyle = ORANGE
+  c.fill()
+  txt(c, 'F', 58, 81, 19, '#fff', 800, 'center')
+  txt(c, 'FlocknGo', 86, 72, 16.5, '#E9EDEF', 600)
+  txt(c, 'Business account', 86, 89, 11.5, '#8696A0', 400)
+  for (let i = 0; i < 3; i++) {
+    c.beginPath()
+    c.arc(336, 66 + i * 8, 1.7, 0, Math.PI * 2)
+    c.fillStyle = '#E9EDEF'
+    c.fill()
+  }
+  rr(c, 125, 770, 110, 4, 2)
+  c.fillStyle = '#E9EDEF'
+  c.fill()
+}
