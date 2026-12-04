@@ -1,36 +1,29 @@
 import React from 'react'
 import { BRAND_CONFIG } from '../config/brand'
+import { BackdropPhoto } from '../components/BackdropPhoto'
 
 export const FinalBrandSection: React.FC = () => {
   return (
     <section
       id="get-started"
-      className="relative flex flex-col lg:flex-row lg:min-h-[80svh] bg-night text-white overflow-hidden"
+      className="relative flex flex-col min-h-[100svh] lg:min-h-[80svh] lg:justify-center bg-night text-white overflow-hidden"
     >
+      {/* The photo fills the section on every screen; phones and tablets get a crop centred on the fire */}
+      <BackdropPhoto
+        src={BRAND_CONFIG.assets.campfire}
+        photo={BRAND_CONFIG.assets.campfirePhoto}
+        className="object-[50%_100%] lg:object-[50%_70%]"
+      />
       {/*
-        Phones and tablets: the whole photo at its own shape, with the text underneath, so nobody round the
-        fire is cropped out. Wide screens (lg): the photo fills the section and the text sits over its left side.
+        Legibility shade. Phones and tablets: the text sits in the night sky at the top, the group stays clear below.
+        Wide screens: the text sits over the left side.
       */}
-      <div className="relative lg:absolute lg:inset-0">
-        <img
-          src={BRAND_CONFIG.assets.campfire}
-          srcSet={BRAND_CONFIG.assets.campfireSet}
-          sizes="100vw"
-          alt=""
-          width={1376}
-          height={768}
-          loading="lazy"
-          decoding="async"
-          className="block w-full h-auto lg:h-full lg:object-cover lg:object-[50%_70%]"
-        />
-        <div className="lg:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent" aria-hidden="true" />
-      </div>
       <div
-        className="hidden lg:block absolute inset-0 bg-[linear-gradient(to_right,rgba(18,17,15,0.92)_0%,rgba(18,17,15,0.7)_45%,rgba(18,17,15,0.2)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,17,15,0.85)_0%,rgba(18,17,15,0.55)_40%,rgba(18,17,15,0)_62%,rgba(18,17,15,0.35)_100%)] lg:bg-[linear-gradient(to_right,rgba(18,17,15,0.92)_0%,rgba(18,17,15,0.7)_45%,rgba(18,17,15,0.2)_100%)]"
         aria-hidden="true"
       />
 
-      <div className="container-site relative z-10 lg:self-center pt-6 pb-20 lg:py-24">
+      <div className="container-site relative z-10 pt-20 pb-16 sm:pt-24 lg:py-24">
         <div className="max-w-xl">
           <h2 className="t-h2">Plan the next one on FlocknGo.</h2>
           <p className="t-lead text-night-text/85 mt-6">
