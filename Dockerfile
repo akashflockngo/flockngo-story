@@ -11,7 +11,7 @@ COPY . .
 RUN npm run lint && npm run build
 
 # ---- runtime: unprivileged nginx serving dist/ on port 8080 ----
-FROM nginxinc/nginx-unprivileged:1.29-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 
 LABEL org.opencontainers.image.title="flockngo-story" \
       org.opencontainers.image.description="FlocknGo story site, served by nginx"
