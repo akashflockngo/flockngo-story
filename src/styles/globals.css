@@ -65,3 +65,37 @@ body {
   outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
+
+/* ---------- Type ---------- */
+.t-display {
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.t-h2 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.t-h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
