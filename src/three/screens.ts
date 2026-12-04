@@ -244,3 +244,31 @@ function icon(c: Ctx, kind: IconKind, cx: number, cy: number, size: number, colo
   }
   c.restore()
 }
+
+// ---------- shared chrome ----------
+function statusBar(c: Ctx, dark = false, time = '9:41') {
+  const col = dark ? '#fff' : '#111'
+  txt(c, time, 34, 31, 15, col, 700)
+  for (let i = 0; i < 4; i++) {
+    rr(c, 252 + i * 5, 29 - (i * 2.6 + 3), 3, i * 2.6 + 3, 1)
+    c.fillStyle = col
+    c.fill()
+  }
+  c.strokeStyle = col
+  c.lineWidth = 1.6
+  c.lineCap = 'round'
+  for (let r = 1; r <= 3; r++) {
+    c.beginPath()
+    c.arc(284, 30, r * 3.4, Math.PI * 1.25, Math.PI * 1.75)
+    c.stroke()
+  }
+  rr(c, 302, 20, 24, 12, 3.5)
+  c.strokeStyle = col
+  c.globalAlpha = 0.5
+  c.lineWidth = 1.2
+  c.stroke()
+  c.globalAlpha = 1
+  rr(c, 304, 22, 17, 8, 2)
+  c.fillStyle = col
+  c.fill()
+}
