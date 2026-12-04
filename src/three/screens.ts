@@ -903,3 +903,36 @@ function whatsappScreen(c: Ctx, st: number) {
   c.fillStyle = '#E9EDEF'
   c.fill()
 }
+
+/** The activity page the WhatsApp link opens: details and "Join activity" */
+function activityPage(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  viewport(c, 100, 636, 0, () => {
+    let y = 112
+    backLink(c, COMMUNITY, y)
+    cover(c, 14, y + 34, 332, 140, 18)
+    y += 206
+    txt(c, ACTIVITY, 18, y + 8, 28, INK, 800)
+    txt(c, COMMUNITY, 18, y + 30, 13, ORANGE_DK, 700)
+    const cy = y + 48
+    card(c, 14, cy, 332, 186, 20)
+    infoRow(c, 'calendar', 'Starts', WHEN, 30, cy + 16)
+    infoRow(c, 'pin', 'Meeting point', WHERE, 30, cy + 58)
+    infoRow(c, 'people', '6 going', 'Max participants 20', 30, cy + 100)
+    infoRow(c, 'person', 'Organiser', 'Rohan Mehta', 30, cy + 142)
+    para(c, 'We walk up in the dark and reach the top for sunrise. Carry water, a torch and a warm layer.', 18, cy + 214, 320, 13, MUTED, 500, 19)
+    return cy + 260
+  })
+  // sticky join bar
+  c.fillStyle = 'rgba(255,255,255,0.97)'
+  c.fillRect(0, 636, UW, 74)
+  c.fillStyle = LINE
+  c.fillRect(0, 636, UW, 1)
+  txt(c, 'Entry', 20, 664, 11.5, MUTED, 500)
+  txt(c, PRICE, 20, 688, 19, INK, 800)
+  button(c, 262, 673, 172, 44, 'Join activity', sm(0.55, 0.75, st), { r: 13 })
+  tap(c, 270, 673, clamp01((st - 0.52) / 0.28))
+  appHeader(c, a, { time: MEMBER_TIME })
+  bottomNav(c, 'Activities', '')
+}
