@@ -439,3 +439,23 @@ function cover(c: Ctx, x: number, y: number, w: number, h: number, r = 14) {
   ridge('#2F4A2E', [[0, 0.95], [0.3, 0.82], [0.6, 0.94], [0.85, 0.84], [1, 0.92]])
   c.restore()
 }
+
+/** page viewport: clip to the scrollable area and translate by scroll */
+function viewport(c: Ctx, top: number, bottom: number, scroll: number, draw: () => number): number {
+  c.save()
+  c.beginPath()
+  c.rect(0, top, UW, bottom - top)
+  c.clip()
+  c.translate(0, -scroll)
+  const end = draw()
+  c.restore()
+  return end
+}
+
+/** piecewise scroll curve: [[st, fraction], ...] */
+function curve(st: number, pts: number[][]) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (st <= pts[i + 1][0]) return lerp(pts[i][1], pts[i + 1][1], sm(pts[i][0], pts[i + 1][0], st))
+  }
+  return pts[pts.length - 1][1]
+}
