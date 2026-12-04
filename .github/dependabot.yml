@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # One weekly PR per ecosystem, so updates arrive together instead of one PR each
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -11,7 +12,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    groups:
+      base-images:
+        patterns: ['*']
