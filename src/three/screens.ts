@@ -936,3 +936,75 @@ function activityPage(c: Ctx, a: Assets, st: number) {
   appHeader(c, a, { time: MEMBER_TIME })
   bottomNav(c, 'Activities', '')
 }
+
+/** Order page: confirm the order, then the "Pay online" step */
+function orderScreen(c: Ctx, a: Assets, st: number, opts: { noTaps?: boolean } = {}) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const placed = sm(0.46, 0.54, st)
+  // ---- step 1: confirm your order ----
+  if (placed < 1) {
+    c.save()
+    c.globalAlpha = 1 - placed
+    viewport(c, 100, 636, 0, () => {
+      let y = 112
+      backLink(c, `Back to ${ACTIVITY}`, y)
+      txt(c, 'Confirm your order', 18, y + 70, 28, INK, 800)
+      y += 92
+      card(c, 14, y, 332, 196, 22)
+      txt(c, 'Your order', 32, y + 38, 19, INK, 800)
+      txt(c, 'Entry', 32, y + 76, 14.5, INK, 700)
+      txt(c, `${PRICE} each`, 32, y + 95, 12.5, MUTED, 500)
+      // stepper
+      rr(c, 222, y + 66, 106, 36, 18)
+      c.lineWidth = 1
+      c.strokeStyle = FIELD
+      c.stroke()
+      icon(c, 'minus', 244, y + 84, 12, '#B5ADA2', 1.8)
+      txt(c, '1', 275, y + 89, 15, INK, 700, 'center')
+      icon(c, 'plus', 306, y + 84, 12, INK, 1.8)
+      txt(c, 'Anything the organiser should know? (optional)', 32, y + 132, 11.5, MUTED, 500)
+      rr(c, 32, y + 142, 296, 40, 12)
+      c.strokeStyle = FIELD
+      c.stroke()
+      y += 212
+      card(c, 14, y, 332, 132, 22)
+      txt(c, 'Order summary', 32, y + 36, 17, INK, 800)
+      txt(c, 'Entry × 1', 32, y + 68, 13.5, INK, 500)
+      txt(c, PRICE, 328, y + 68, 13.5, INK, 500, 'right')
+      c.fillStyle = LINE
+      c.fillRect(32, y + 84, 296, 1)
+      txt(c, 'Total', 32, y + 112, 15, INK, 800)
+      txt(c, PRICE, 328, y + 112, 15, INK, 800, 'right')
+      return y + 150
+    })
+    c.fillStyle = 'rgba(255,255,255,0.97)'
+    c.fillRect(0, 636, UW, 74)
+    c.fillStyle = LINE
+    c.fillRect(0, 636, UW, 1)
+    button(c, 180, 673, 324, 46, 'Confirm order', opts.noTaps ? 0 : sm(0.26, 0.42, st), { r: 13 })
+    if (!opts.noTaps) tap(c, 196, 673, clamp01((st - 0.24) / 0.22))
+    c.restore()
+  }
+  // ---- step 2: pay online ----
+  if (placed > 0) {
+    c.save()
+    c.globalAlpha = placed
+    c.translate(0, (1 - placed) * 16)
+    let y = 112
+    backLink(c, `Back to ${ACTIVITY}`, y)
+    y += 64
+    rr(c, 154, y, 52, 52, 26)
+    c.fillStyle = PEACH
+    c.fill()
+    icon(c, 'card', 180, y + 26, 22, ORANGE_DK, 1.8)
+    txt(c, 'Pay online', 180, y + 92, 26, INK, 800, 'center')
+    const after = para(c, `Your payment of ${PRICE} is pending. Complete the payment securely with UPI, card or net banking to confirm your order.`, 180, y + 122, 296, 13.5, MUTED, 500, 20, 'center')
+    button(c, 180, after + 34, 296, 48, `Pay ${PRICE}`, opts.noTaps ? 0 : sm(0.8, 0.95, st), { r: 14, size: 15 })
+    if (!opts.noTaps) tap(c, 196, after + 34, clamp01((st - 0.78) / 0.2))
+    txt(c, 'View order', 180, after + 92, 13, ORANGE_DK, 700, 'center')
+    c.restore()
+  }
+  appHeader(c, a, { time: MEMBER_TIME })
+  bottomNav(c, 'Activities', '')
+}
