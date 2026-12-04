@@ -459,3 +459,34 @@ function curve(st: number, pts: number[][]) {
   }
   return pts[pts.length - 1][1]
 }
+
+function backLink(c: Ctx, label: string, y: number) {
+  icon(c, 'chevL', 26, y + 14, 12, MUTED, 1.8)
+  txt(c, label, 38, y + 19, 13, MUTED, 700)
+}
+
+/** icon + text row used on activity pages */
+function infoRow(c: Ctx, ic: IconKind, label: string, value: string, x: number, y: number) {
+  c.beginPath()
+  c.arc(x + 16, y + 16, 16, 0, Math.PI * 2)
+  c.fillStyle = PEACH
+  c.fill()
+  icon(c, ic, x + 16, y + 16, 15, ORANGE_DK, 1.5)
+  txt(c, label, x + 42, y + 11, 10.5, MUTED, 500)
+  txt(c, value, x + 42, y + 28, 13.5, INK, 600)
+}
+
+function statusPill(c: Ctx, label: string, x: number, y: number, color: string, bg: string) {
+  c.font = `600 11.5px ${FONT}`
+  const w = c.measureText(label).width + 22
+  rr(c, x, y, w, 24, 12)
+  c.fillStyle = bg
+  c.fill()
+  c.lineWidth = 1
+  c.strokeStyle = color
+  c.globalAlpha = 0.35
+  c.stroke()
+  c.globalAlpha = 1
+  txt(c, label, x + 11, y + 16, 11.5, color, 600)
+  return w
+}
