@@ -31,9 +31,17 @@ export const BRAND_CONFIG = {
     heroTrek: '/images/story/activity-participation.webp',
     memories: '/images/story/community-memories.webp',
     campfire: '/images/story/closing-brand.webp',
-    // Same photos at two widths (both 1376 x 768 originals, 16:9); the browser picks by screen width
-    heroTrekSet: '/images/story/activity-participation-768.webp 768w, /images/story/activity-participation.webp 1376w',
-    campfireSet: '/images/story/closing-brand-768.webp 768w, /images/story/closing-brand.webp 1376w',
+    // Each backdrop photo in two cuts. wide: the full 16:9 frame at three widths, for wide screens.
+    // narrow: a square-ish crop centred on the people, for phones and tablets, where a 16:9 frame
+    // stretched over a tall screen would show mostly empty edges.
+    heroTrekPhoto: {
+      wide: '/images/story/activity-participation.webp 1376w, /images/story/activity-participation-1920.webp 1920w, /images/story/activity-participation-2752.webp 2752w',
+      narrow: '/images/story/activity-participation-mobile-800.webp 800w, /images/story/activity-participation-mobile-1200.webp 1200w',
+    },
+    campfirePhoto: {
+      wide: '/images/story/closing-brand.webp 1376w, /images/story/closing-brand-1920.webp 1920w, /images/story/closing-brand-2752.webp 2752w',
+      narrow: '/images/story/closing-brand-mobile-800.webp 800w, /images/story/closing-brand-mobile-1200.webp 1200w',
+    },
   },
 
   navigation: [
