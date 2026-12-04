@@ -99,3 +99,48 @@ function para(c: Ctx, s: string, x: number, y: number, maxW: number, size: numbe
   lines.forEach((l, i) => txt(c, l, x, y + i * lh, size, color, weight, align))
   return y + lines.length * lh
 }
+const card = (c: Ctx, x: number, y: number, w: number, h: number, r = 18, fill = '#fff', stroke = LINE) => {
+  c.save()
+  c.shadowColor = 'rgba(25,23,20,0.06)'
+  c.shadowBlur = 14
+  c.shadowOffsetY = 4
+  rr(c, x, y, w, h, r)
+  c.fillStyle = fill
+  c.fill()
+  c.restore()
+  rr(c, x, y, w, h, r)
+  c.lineWidth = 1
+  c.strokeStyle = stroke
+  c.stroke()
+}
+
+/** A finger tap: a soft dot that lands, then a ring that spreads and fades. t = 0..1 */
+function tap(c: Ctx, x: number, y: number, t: number) {
+  if (t <= 0 || t >= 1) return
+  c.save()
+  const land = sm(0, 0.25, t) * (1 - sm(0.55, 0.85, t))
+  c.beginPath()
+  c.arc(x, y, 15, 0, Math.PI * 2)
+  c.fillStyle = `rgba(25,23,20,${0.22 * land})`
+  c.fill()
+  const ring = sm(0.2, 1, t)
+  c.beginPath()
+  c.arc(x, y, 14 + ring * 22, 0, Math.PI * 2)
+  c.lineWidth = 2.5
+  c.strokeStyle = `rgba(25,23,20,${0.28 * (1 - ring)})`
+  c.stroke()
+  c.restore()
+}
+
+/** pill button with a press dip */
+function button(c: Ctx, cx: number, cy: number, w: number, h: number, label: string, press: number, opts: { fill?: string; color?: string; r?: number; size?: number } = {}) {
+  c.save()
+  c.translate(cx, cy)
+  const s = 1 - Math.sin(Math.PI * clamp01(press)) * 0.035
+  c.scale(s, s)
+  rr(c, -w / 2, -h / 2, w, h, opts.r ?? 14)
+  c.fillStyle = mix(opts.fill ?? ORANGE, '#D96C00', Math.sin(Math.PI * clamp01(press)) * 0.8)
+  c.fill()
+  txt(c, label, 0, (opts.size ?? 14.5) * 0.36, opts.size ?? 14.5, opts.color ?? '#fff', 700, 'center')
+  c.restore()
+}
