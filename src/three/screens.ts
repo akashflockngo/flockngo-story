@@ -551,3 +551,48 @@ function loginScreen(c: Ctx, a: Assets, st: number) {
   txt(c, 'Terms & conditions.', 40, 510, 11, ORANGE_DK, 700)
   txt(c, 'A little less organising. A lot more together.', 180, 738, 11, MUTED, 500, 'center')
 }
+
+function homeScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const maxScroll = Math.max(0, (measured.home || 760) - 612 + 10)
+  const scroll = maxScroll * curve(st, [[0, 0], [0.3, 0], [0.6, 1], [1, 1]]) * 0.55
+  const pressT = sm(0.72, 0.9, st)
+  measured.home = viewport(c, 100, 712, scroll, () => {
+    let y = 112
+    txt(c, 'Home', 18, y + 44, 36, INK, 800)
+    y = para(c, 'What needs you, what you run, and what is on now.', 18, y + 74, 300, 13.5, MUTED, 500, 20)
+    txt(c, 'Start something', 18, y + 40, 21, INK, 800)
+    y += 58
+    const items: Array<[IconKind, string, string]> = [
+      ['people', 'Create a community', 'A group of people who do things together'],
+      ['calendar', 'Create an activity', 'Plan something for one of your communities'],
+      ['bars', 'Create a poll', 'Ask one or more of your communities a question'],
+    ]
+    items.forEach(([ic, t, d], i) => {
+      const hot = i === 0 ? pressT : 0
+      card(c, 18, y, 324, 78, 16, mix('#FFFFFF', '#FFF4EA', hot), hot > 0.01 ? mix(LINE, ORANGE, hot) : LINE)
+      c.beginPath()
+      c.arc(46, y + 39, 18, 0, Math.PI * 2)
+      c.fillStyle = PEACH
+      c.fill()
+      icon(c, ic, 46, y + 39, 17, ORANGE_DK, 1.6)
+      txt(c, t, 78, y + 31, 14.5, INK, 700)
+      para(c, d, 78, y + 50, 240, 12, MUTED, 500, 16)
+      if (i === 0) tap(c, 200, y + 39, clamp01((st - 0.72) / 0.2))
+      y += 90
+    })
+    y += 26
+    txt(c, 'Needs your', 18, y + 6, 21, INK, 800)
+    txt(c, 'attention', 18, y + 32, 21, INK, 800)
+    txt(c, 'All', 342, y + 8, 12.5, ORANGE_DK, 700, 'right')
+    txt(c, 'notifications', 342, y + 25, 12.5, ORANGE_DK, 700, 'right')
+    y += 52
+    card(c, 18, y, 324, 74, 16)
+    txt(c, `A new poll on ${COMMUNITY}`, 34, y + 30, 13.5, INK, 700)
+    txt(c, 'Where should we go next month?', 34, y + 50, 12, MUTED, 500)
+    return y + 74 + 20
+  })
+  appHeader(c, a)
+  bottomNav(c, 'Home')
+}
