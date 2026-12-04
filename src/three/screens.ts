@@ -1329,3 +1329,16 @@ function communityScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a)
   bottomNav(c, 'Communities')
 }
+
+function brandScreen(c: Ctx, a: Assets) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const w = 250
+  const L = a.logo
+  if (L && L.naturalWidth) {
+    const h = (L.naturalHeight / L.naturalWidth) * w
+    c.drawImage(darkLogo(L), (UW - w) / 2, 300 - h / 2, w, h)
+  } else txt(c, 'FlocknGo', UW / 2, 300, 40, INK, 800, 'center')
+  const lines = ['A little less organising.', 'A lot more together.']
+  lines.forEach((l, i) => txt(c, l, UW / 2, 392 + i * 26, 19, '#3B3732', 700, 'center'))
+}
