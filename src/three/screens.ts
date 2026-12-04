@@ -318,3 +318,47 @@ function logoAt(c: Ctx, a: Assets, x: number, y: number, h: number) {
   txt(c, 'FlocknGo', x, y + h * 0.8, h * 0.8, INK, 800)
   return 80
 }
+
+function appHeader(c: Ctx, a: Assets, opts: { create?: boolean; time?: string } = {}) {
+  c.fillStyle = 'rgba(247,246,252,0.98)'
+  c.fillRect(0, 0, UW, 100)
+  statusBar(c, false, opts.time)
+  logoAt(c, a, 16, 52, 30)
+  if (opts.create !== false) {
+    rr(c, 208, 56, 92, 36, 18)
+    c.fillStyle = ORANGE
+    c.fill()
+    icon(c, 'plus', 226, 74, 14, '#fff', 2)
+    txt(c, 'Create', 238, 79, 14, '#fff', 700)
+  }
+  c.beginPath()
+  c.arc(326, 74, 18, 0, Math.PI * 2)
+  c.fillStyle = ORANGE
+  c.fill()
+  icon(c, 'download', 326, 74, 15, '#fff', 1.8)
+}
+
+type Tab = 'Home' | 'Communities' | 'Activities' | 'Notifications' | 'Profile'
+function bottomNav(c: Ctx, active: Tab, badge = '99+') {
+  c.fillStyle = '#fff'
+  c.fillRect(0, 710, UW, UH - 710)
+  c.fillStyle = LINE
+  c.fillRect(0, 710, UW, 1)
+  const tabs: Array<[Tab, IconKind]> = [['Home', 'home'], ['Communities', 'people'], ['Activities', 'calendar'], ['Notifications', 'bell'], ['Profile', 'person']]
+  tabs.forEach(([name, ic], i) => {
+    const cx = 36 + i * 72
+    const col = name === active ? ACTIVE : '#55515E'
+    icon(c, ic, cx, 733, 20, col, 1.7)
+    txt(c, name, cx, 757, 10.5, col, name === active ? 700 : 500, 'center')
+  })
+  if (badge) {
+    c.beginPath()
+    c.arc(262, 722, 9, 0, Math.PI * 2)
+    c.fillStyle = ORANGE
+    c.fill()
+    txt(c, badge, 262, 725, 8, '#fff', 800, 'center')
+  }
+  rr(c, 125, 770, 110, 4, 2)
+  c.fillStyle = '#111'
+  c.fill()
+}
