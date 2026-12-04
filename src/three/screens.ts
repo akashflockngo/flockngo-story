@@ -1408,3 +1408,47 @@ export function paintScreen(ctx: Ctx, p: number, assets: Assets, _time: number) 
     }
   }
 }
+
+// ---------- floating 3D cards (static textures) ----------
+export const CARD_W = 640
+export const CARD_H = 260
+
+function cardShell(c: Ctx, dark: boolean) {
+  c.clearRect(0, 0, CARD_W, CARD_H)
+  rr(c, 8, 8, CARD_W - 16, CARD_H - 16, 40)
+  c.fillStyle = dark ? 'rgba(28,26,23,0.94)' : 'rgba(255,255,255,0.97)'
+  c.fill()
+  c.lineWidth = 2
+  c.strokeStyle = dark ? 'rgba(255,255,255,0.16)' : LINE
+  c.stroke()
+}
+
+export function paintCreatedCard(c: Ctx) {
+  cardShell(c, true)
+  c.beginPath(); c.arc(86, 100, 38, 0, Math.PI * 2); c.fillStyle = SUCCESS; c.fill()
+  icon(c, 'check', 86, 100, 40, '#fff', 4)
+  txt(c, 'Community created', 146, 88, 36, '#fff', 800)
+  txt(c, COMMUNITY, 146, 130, 28, '#EDEAE4', 600)
+  txt(c, 'Public community in Pune', 40, 190, 24, '#A39C92', 600)
+  txt(c, 'Next: add members.', 40, 224, 22, '#A39C92', 500)
+}
+
+export function paintRsvpCard(c: Ctx) {
+  cardShell(c, false)
+  txt(c, 'In the community calendar', 44, 64, 22, ORANGE_DK, 700)
+  txt(c, ACTIVITY, 44, 118, 46, INK, 800)
+  txt(c, 'Saturday 13 February', 44, 160, 24, MUTED, 600)
+  rr(c, 44, 186, 120, 48, 24); c.fillStyle = SUCCESS; c.fill()
+  txt(c, 'Yes', 104, 219, 24, '#fff', 800, 'center')
+  rr(c, 180, 186, 150, 48, 24); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = FIELD; c.stroke()
+  txt(c, 'Maybe', 255, 219, 24, INK, 800, 'center')
+}
+
+export function paintGlowTexture(c: Ctx, size: number) {
+  const g = c.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.35, 'rgba(255,255,255,0.45)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  c.fillStyle = g
+  c.fillRect(0, 0, size, size)
+}
