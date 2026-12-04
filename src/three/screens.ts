@@ -1008,3 +1008,97 @@ function orderScreen(c: Ctx, a: Assets, st: number, opts: { noTaps?: boolean } =
   appHeader(c, a, { time: MEMBER_TIME })
   bottomNav(c, 'Activities', '')
 }
+
+/** Razorpay checkout over the order page: UPI, then processing */
+function razorpayScreen(c: Ctx, a: Assets, st: number) {
+  orderScreen(c, a, 1, { noTaps: true })
+  const open = sm(0, 0.12, st)
+  c.fillStyle = `rgba(0,0,0,${0.55 * open})`
+  c.fillRect(0, 0, UW, UH)
+  const top = lerp(UH, 236, open)
+  c.save()
+  rr(c, 0, top, UW, UH - top + 30, 20)
+  c.fillStyle = '#fff'
+  c.fill()
+  c.clip()
+  // header band in the merchant's theme colour (the app opens checkout with #FF8000)
+  c.fillStyle = ORANGE
+  c.fillRect(0, top, UW, 92)
+  rr(c, 18, top + 22, 46, 46, 12)
+  c.fillStyle = '#fff'
+  c.fill()
+  txt(c, 'WT', 41, top + 51, 15, ORANGE_DK, 800, 'center')
+  txt(c, COMMUNITY, 76, top + 42, 15, '#fff', 700)
+  txt(c, ACTIVITY, 76, top + 61, 12, 'rgba(255,255,255,0.85)', 500)
+  txt(c, PRICE, 342, top + 52, 20, '#fff', 800, 'right')
+
+  const processing = sm(0.66, 0.72, st)
+  // payment options
+  let y = top + 122
+  txt(c, 'Pay with', 20, y, 13, MUTED, 600)
+  y += 14
+  const pick = sm(0.24, 0.3, st)
+  const rows: Array<[IconKind, string, string]> = [
+    ['download', 'UPI', 'Pay with any UPI app'],
+    ['card', 'Card', 'Credit and debit cards'],
+    ['bank', 'Netbanking', 'All major banks'],
+  ]
+  rows.forEach(([ic, t, d], i) => {
+    const ry = y + i * 58
+    const on = i === 0 ? pick : 0
+    rr(c, 14, ry, 332, 50, 12)
+    c.fillStyle = mix('#FFFFFF', '#FFF4EA', on)
+    c.fill()
+    c.lineWidth = on > 0.5 ? 1.6 : 1
+    c.strokeStyle = on > 0.5 ? ORANGE : LINE
+    c.stroke()
+    if (ic === 'download') {
+      txt(c, 'UPI', 40, ry + 30, 11, ORANGE_DK, 800, 'center')
+    } else icon(c, ic, 40, ry + 25, 17, INK, 1.5)
+    txt(c, t, 66, ry + 22, 14, INK, 700)
+    txt(c, d, 66, ry + 39, 11.5, MUTED, 500)
+    c.beginPath()
+    c.arc(322, ry + 25, 8, 0, Math.PI * 2)
+    c.lineWidth = 1.5
+    c.strokeStyle = on > 0.5 ? ORANGE : FIELD
+    c.stroke()
+    if (on > 0.5) {
+      c.beginPath()
+      c.arc(322, ry + 25, 4.5, 0, Math.PI * 2)
+      c.fillStyle = ORANGE
+      c.fill()
+    }
+  })
+  tap(c, 200, y + 25, clamp01((st - 0.2) / 0.16))
+  // UPI ID field
+  const fy = y + 182
+  const id = typed(UPI_ID, 0.32, 0.46, st)
+  field(c, 14, fy, 332, 50, 'UPI ID', id, 'example@bank', id.length > 0 && id.length < UPI_ID.length ? 1 : 0)
+  button(c, 180, fy + 88, 332, 48, `Pay ${PRICE}`, sm(0.52, 0.66, st), { r: 12, size: 15 })
+  tap(c, 196, fy + 88, clamp01((st - 0.5) / 0.2))
+  txt(c, 'Secured by Razorpay', 180, fy + 140, 11, MUTED, 600, 'center')
+
+  // processing state
+  if (processing > 0) {
+    c.fillStyle = `rgba(255,255,255,${0.94 * processing})`
+    c.fillRect(0, top + 92, UW, UH - top)
+    c.save()
+    c.globalAlpha = processing
+    const cy = top + 250
+    c.beginPath()
+    c.arc(180, cy, 24, 0, Math.PI * 2)
+    c.lineWidth = 4
+    c.strokeStyle = PEACH
+    c.stroke()
+    const spin = st * 26
+    c.beginPath()
+    c.arc(180, cy, 24, spin, spin + Math.PI * 0.6)
+    c.strokeStyle = ORANGE
+    c.lineCap = 'round'
+    c.stroke()
+    txt(c, 'Processing payment', 180, cy + 60, 16, INK, 700, 'center')
+    txt(c, 'Approve the request in your UPI app.', 180, cy + 82, 12.5, MUTED, 500, 'center')
+    c.restore()
+  }
+  c.restore()
+}
