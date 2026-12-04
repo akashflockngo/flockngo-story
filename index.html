@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlocknGo: plan activities, invite on WhatsApp and collect payments for your community</title>
+    <meta name="description" content="FlocknGo is the app organisers use to run a community: plan activities, message every member on WhatsApp, take sign-ups and collect payments, all from the same place." />
+    <meta name="application-name" content="FlocknGo" />
+    <meta name="theme-color" content="#12110F" />
+    <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://flockngo-story.vercel.app/" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FlocknGo" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://flockngo-story.vercel.app/" />
+    <meta property="og:title" content="FlocknGo: plan activities, invite on WhatsApp and collect payments for your community" />
+    <meta property="og:description" content="FlocknGo is the app organisers use to run a community: plan activities, message every member on WhatsApp, take sign-ups and collect payments, all from the same place." />
+    <meta property="og:image" content="https://flockngo-story.vercel.app/images/story/activity-participation.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="A group of hikers walking up a mountain path towards a hill fort at sunrise." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FlocknGo: plan activities, invite on WhatsApp and collect payments for your community" />
+    <meta name="twitter:description" content="FlocknGo is the app organisers use to run a community: plan activities, message every member on WhatsApp, take sign-ups and collect payments, all from the same place." />
+    <meta name="twitter:image" content="https://flockngo-story.vercel.app/images/story/activity-participation.jpg" />
+    <meta name="twitter:image:alt" content="A group of hikers walking up a mountain path towards a hill fort at sunrise." />
+
+    <!-- The hero photo is the largest thing on first paint -->
+    <link rel="preload" as="image" href="/images/story/activity-participation.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Structured data. A data block, not executed, so it is allowed by the script-src 'self' policy. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://flockngo.com/#organization",
+            "name": "FlocknGo",
+            "url": "https://flockngo.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://flockngo-story.vercel.app/images/flockngo-logo.png",
+              "width": 720,
+              "height": 352
+            },
+            "sameAs": ["https://www.linkedin.com/company/flockngo"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-96074-76642",
+              "contactType": "customer service"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://flockngo-story.vercel.app/#website",
+            "url": "https://flockngo-story.vercel.app/",
+            "name": "FlocknGo",
+            "publisher": { "@id": "https://flockngo.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://flockngo-story.vercel.app/#software",
+            "name": "FlocknGo",
+            "operatingSystem": "Web, Android, iOS",
+            "applicationCategory": "BusinessApplication",
+            "description": "FlocknGo is the app organisers use to run a community: plan activities, message every member on WhatsApp, take sign-ups and collect payments, all from the same place.",
+            "author": { "@id": "https://flockngo.com/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-night text-ink antialiased overflow-x-hidden">
+    <div id="root"></div>
+    <noscript>
+      <p class="p-8 text-night-text">
+        This page needs JavaScript. You can go straight to FlocknGo at
+        <a href="https://new.flockngo.com/" class="text-brand underline">new.flockngo.com</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
