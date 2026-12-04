@@ -500,3 +500,54 @@ function standby(c: Ctx) {
   c.fillStyle = '#0c0b0a'
   c.fillRect(0, 0, UW, UH)
 }
+
+function loginScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  statusBar(c)
+  logoAt(c, a, 22, 54, 34)
+  txt(c, 'Experience together', 22, 124, 25, INK, 800)
+  c.font = `800 25px ${FONT}`
+  txt(c, '.', 22 + c.measureText('Experience together').width, 124, 25, ORANGE, 800)
+  card(c, 20, 148, 320, 372, 26)
+  txt(c, 'Get started', 40, 196, 27, INK, 800)
+  para(c, 'Enter your phone number to sign in or create an account.', 40, 222, 280, 13, MUTED, 500, 19)
+  rr(c, 40, 270, 84, 50, 14)
+  c.fillStyle = '#fff'
+  c.fill()
+  c.lineWidth = 1
+  c.strokeStyle = FIELD
+  c.stroke()
+  txt(c, 'IN', 54, 300, 10.5, MUTED, 600)
+  txt(c, '+91', 70, 301, 14.5, INK, 600)
+  icon(c, 'chevD', 110, 296, 9, INK, 1.6)
+  const num = typed(PHONE_TYPED, 0.12, 0.7, st)
+  const f = num.length > 0 && st < 0.8 ? 1 : 0
+  rr(c, 124, 270, 176, 50, 14)
+  c.fillStyle = '#fff'
+  c.fill()
+  c.lineWidth = f ? 1.8 : 1
+  c.strokeStyle = f ? ORANGE : FIELD
+  c.stroke()
+  if (num) txt(c, num, 140, 301, 15, INK, 500)
+  else txt(c, 'Phone number', 140, 301, 15, '#8D8998', 500)
+  const ready = num.length === PHONE_TYPED.length
+  const press = sm(0.8, 0.92, st)
+  button(c, 180, 353, 280, 48, 'Send OTP', press, ready ? {} : { fill: '#F3E7DC', color: '#83776A' })
+  tap(c, 196, 353, clamp01((st - 0.8) / 0.16))
+  c.fillStyle = LINE
+  c.fillRect(40, 400, 112, 1)
+  c.fillRect(208, 400, 112, 1)
+  txt(c, 'or', 180, 404, 12, MUTED, 500, 'center')
+  rr(c, 40, 424, 280, 46, 14)
+  c.fillStyle = '#fff'
+  c.fill()
+  c.lineWidth = 1
+  c.strokeStyle = FIELD
+  c.stroke()
+  txt(c, 'G', 108, 453, 17, '#4285F4', 800, 'center')
+  txt(c, 'Continue with Google', 190, 452, 14, INK, 600, 'center')
+  para(c, 'By continuing, you agree to FlocknGo’s', 40, 488, 290, 11, MUTED, 500, 16)
+  txt(c, 'Terms & conditions.', 40, 510, 11, ORANGE_DK, 700)
+  txt(c, 'A little less organising. A lot more together.', 180, 738, 11, MUTED, 500, 'center')
+}
