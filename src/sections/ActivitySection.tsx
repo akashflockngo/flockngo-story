@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { useReveal } from '../hooks/useReveal'
+import { RevealWords } from '../components/RevealWords'
 
 /** The activity form, grouped the way the app groups it */
 const GROUPS = [
@@ -30,17 +32,22 @@ const GROUPS = [
 ] as const
 
 export const ActivitySection: React.FC = () => {
+  const ref = useRef<HTMLElement | null>(null)
+  useReveal(ref)
+
   return (
-    <section id="activities" className="relative bg-night text-white py-20 sm:py-28 lg:py-36">
+    <section id="activities" ref={ref} className="relative bg-night text-white py-20 sm:py-28 lg:py-36">
       <div className="container-site grid lg:grid-cols-12 gap-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 className="t-h2">Plan it once, properly.</h2>
-            <p className="t-lead text-night-text/85 mt-6">
+            <h2 className="t-h2" data-reveal="words">
+              <RevealWords text="Plan it once, properly." />
+            </h2>
+            <p className="t-lead text-night-text/85 mt-6" data-reveal>
               An activity on FlocknGo carries everything people need to decide and to turn up: when, where, how many,
               and what it costs.
             </p>
-            <p className="mt-6 text-night-muted leading-relaxed">
+            <p className="mt-6 text-night-muted leading-relaxed" data-reveal data-reveal-delay="0.1">
               Save it as a draft until it’s ready; a draft is only visible to you. Once it’s live, members are told
               whenever you change it.
             </p>
@@ -50,8 +57,10 @@ export const ActivitySection: React.FC = () => {
         <div className="lg:col-span-8 lg:col-start-5 space-y-14">
           {GROUPS.map((g) => (
             <div key={g.title}>
-              <h3 className="text-sm font-semibold text-brand">{g.title}</h3>
-              <dl className="mt-3 border-t border-night-line">
+              <h3 className="text-sm font-semibold text-brand" data-reveal>
+                {g.title}
+              </h3>
+              <dl className="mt-3 border-t border-night-line" data-reveal="stagger">
                 {g.rows.map(([k, v]) => (
                   <div key={k} className="grid md:grid-cols-[15rem_1fr] gap-x-8 gap-y-1 py-5 border-b border-night-line">
                     <dt className="text-lg font-semibold tracking-[-0.01em]">{k}</dt>
