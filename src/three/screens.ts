@@ -1102,3 +1102,60 @@ function razorpayScreen(c: Ctx, a: Assets, st: number) {
   }
   c.restore()
 }
+
+/** The app confirms the payment, then redirects to the order */
+function successScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const cy = 300
+  const ring = sm(0.02, 0.24, st)
+  const tick = sm(0.18, 0.36, st)
+  c.beginPath()
+  c.arc(180, cy, 44 * (0.85 + 0.15 * ring), 0, Math.PI * 2)
+  c.fillStyle = `rgba(47,158,31,${0.12 * ring})`
+  c.fill()
+  c.beginPath()
+  c.arc(180, cy, 36, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring)
+  c.lineWidth = 4
+  c.lineCap = 'round'
+  c.strokeStyle = SUCCESS
+  c.stroke()
+  if (tick > 0) {
+    const pts = [[-14, 1], [-4, 11], [16, -10]]
+    c.beginPath()
+    c.moveTo(180 + pts[0][0], cy + pts[0][1])
+    const l1 = Math.hypot(10, 10), l2 = Math.hypot(20, 21), tot = l1 + l2
+    const d = tick * tot
+    if (d <= l1) c.lineTo(180 + lerp(pts[0][0], pts[1][0], d / l1), cy + lerp(pts[0][1], pts[1][1], d / l1))
+    else {
+      c.lineTo(180 + pts[1][0], cy + pts[1][1])
+      const k = (d - l1) / l2
+      c.lineTo(180 + lerp(pts[1][0], pts[2][0], k), cy + lerp(pts[1][1], pts[2][1], k))
+    }
+    c.lineWidth = 4.5
+    c.lineJoin = 'round'
+    c.stroke()
+  }
+  const t = sm(0.2, 0.34, st)
+  c.save()
+  c.globalAlpha = t
+  c.translate(0, (1 - t) * 10)
+  txt(c, 'Payment successful', 180, cy + 86, 24, INK, 800, 'center')
+  txt(c, `Thanks! We received your payment of ${PRICE}.`, 180, cy + 114, 13.5, MUTED, 500, 'center')
+  c.restore()
+  const r = sm(0.42, 0.5, st)
+  if (r > 0) {
+    c.save()
+    c.globalAlpha = r
+    txt(c, 'Redirecting to your order...', 180, cy + 166, 12.5, MUTED, 500, 'center')
+    rr(c, 110, cy + 180, 140, 3, 1.5)
+    c.fillStyle = LINE
+    c.fill()
+    rr(c, 110, cy + 180, 140 * sm(0.48, 0.96, st), 3, 1.5)
+    c.fillStyle = ORANGE
+    c.fill()
+    c.restore()
+  }
+  appHeader(c, a, { time: MEMBER_TIME })
+  bottomNav(c, 'Activities', '')
+}
