@@ -47,3 +47,49 @@ function shapePlane(w: number, h: number, r: number, uvW?: number, uvH?: number)
   }
   return g
 }
+
+// [p, camX,camY,camZ, lookX,lookY,lookZ, phoneX,phoneY,phoneZ, rotX,rotY,rotZ, scale]
+// Stages (see screens.ts STAGES): desk, sign in .05, home .12, create .17, schedule .29,
+// member's lock screen .40, WhatsApp .465, activity page .52, order .575, Razorpay .655,
+// payment confirmed .725, joined .775, community .855, end .935.
+// Through the member's flow the camera stays close and nearly square-on so the screens stay readable.
+const KEYS: number[][] = [
+  [0.00, 0.15, 0.42, 3.0, 0, -0.02, 0, 0, -0.008, 0, -1.5, 0, 0.62, 1],
+  [0.045, -0.35, 0.5, 2.75, 0, 0, 0, 0, -0.008, 0, -1.5, 0, 0.5, 1],
+  [0.12, 0.1, 0.4, 3.4, 0, 0.15, 0, 0, 0.18, 0, -0.5, 0.15, 0.1, 1],
+  [0.19, 0.3, 0.15, 3.15, 0, 0.1, 0, 0, 0.12, 0, -0.08, -0.25, 0, 1],
+  [0.29, 0, 0.05, 2.85, 0, 0.05, 0, 0, 0.05, 0, 0, -0.1, 0, 1],
+  [0.35, -0.35, 0.1, 2.85, 0, 0.05, 0, 0, 0.05, 0, 0.03, 0.2, 0, 1],
+  [0.42, 0.3, 0.12, 2.7, 0, 0.06, 0, 0, 0.06, 0, 0, -0.12, 0.02, 1],
+  [0.49, -0.28, 0.08, 2.7, 0, 0.05, 0, 0, 0.06, 0, 0, 0.1, 0, 1],
+  [0.56, 0.24, 0.06, 2.68, 0, 0.05, 0, 0, 0.06, 0, 0, -0.08, 0, 1],
+  [0.63, -0.2, 0.05, 2.64, 0, 0.05, 0, 0, 0.06, 0, 0, 0.07, 0, 1],
+  [0.70, 0.18, 0.05, 2.64, 0, 0.05, 0, 0, 0.06, 0, 0, -0.06, 0, 1],
+  [0.76, 0, 0.06, 2.6, 0, 0.05, 0, 0, 0.07, 0, 0, 0, 0, 1],
+  [0.81, -0.3, 0.1, 2.8, 0, 0.05, 0, 0, 0.08, 0, 0, 0.1, 0, 1],
+  [0.88, -0.2, 0.05, 3.25, 0, 0.06, 0, 0, 0.1, 0, 0, 0, 0, 1],
+  [1.0, 0, 0, 3.3, 0, 0.08, 0, 0, 0.1, 0, 0, 0, 0, 1.05],
+]
+const NK = KEYS[0].length - 1
+/** Closest the camera gets to the phone on wide screens */
+const MIN_DIST = 3.0
+/** How far the phone slides sideways on wide screens, as a fraction of the viewport width */
+const SHIFT_FRAC = 0.13
+
+/** Catmull-Rom style cubic Hermite through the keys: smooth, and exactly reversible with scroll. */
+function sampleKeys(p: number, out: number[]) {
+  const n = KEYS.length
+  let i = 0
+  while (i < n - 2 && p >= KEYS[i + 1][0]) i++
+  const a = KEYS[i], b = KEYS[i + 1]
+  const prev = KEYS[Math.max(0, i - 1)], next = KEYS[Math.min(n - 1, i + 2)]
+  const h = b[0] - a[0]
+  const t = clamp((p - a[0]) / h)
+  const t2 = t * t, t3 = t2 * t
+  const h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2
+  for (let k = 1; k <= NK; k++) {
+    const m0 = (b[k] - prev[k]) / (b[0] - prev[0])
+    const m1 = (next[k] - a[k]) / (next[0] - a[0])
+    out[k - 1] = h00 * a[k] + h10 * h * m0 + h01 * b[k] + h11 * h * m1
+  }
+}
