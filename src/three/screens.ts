@@ -490,3 +490,13 @@ function statusPill(c: Ctx, label: string, x: number, y: number, color: string, 
   txt(c, label, x + 11, y + 16, 11.5, color, 600)
   return w
 }
+
+const measured: Record<string, number> = {}
+
+// =====================================================================================
+// ORGANISER SCREENS
+// =====================================================================================
+function standby(c: Ctx) {
+  c.fillStyle = '#0c0b0a'
+  c.fillRect(0, 0, UW, UH)
+}
