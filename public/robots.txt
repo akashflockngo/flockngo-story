@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flockngo-story.vercel.app/sitemap.xml
