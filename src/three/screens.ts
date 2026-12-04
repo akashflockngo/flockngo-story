@@ -32,3 +32,16 @@ const LINE = '#E0D9CE'
 const FIELD = '#D9D2C7'
 const SUCCESS = '#2F9E1F'
 const FONT = '"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
+
+// ---------- sample story data ----------
+const COMMUNITY = 'Weekend Trekkers'
+/** Asha opens the app a minute after the 9:36 WhatsApp message */
+const MEMBER_TIME = '9:37'
+const ACTIVITY = 'Sunrise Trek'
+const NAME_TYPED = COMMUNITY
+const PHONE_TYPED = '9876543210'
+const DATE_TYPED = '13-02-2027'
+const PRICE = '₹1,200'
+const WHEN = 'Sat, 13 Feb 2027, 5:30 AM'
+const WHERE = 'Sinhagad base, Pune'
+const UPI_ID = 'asha@okbank'
