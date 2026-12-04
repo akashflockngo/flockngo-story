@@ -82,3 +82,25 @@ const BEATS = [
     win: [0.865, 0.922],
   },
 ] as const
+
+/** Where the closing line shows, on the right of the phone on wide screens */
+const OUTRO_AT = 0.94
+
+const ease = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return t * t * (3 - 2 * t)
+}
+
+/**
+ * Wide screens: slide the phone away from whichever side the story text is on (-1 left, 1 right).
+ * The slide starts a little before the text fades in and ends a little after it fades out.
+ */
+const phoneShift = (p: number) => {
+  let s = 0
+  for (const b of BEATS) {
+    const w = ease(b.win[0] - 0.03, b.win[0] + 0.005, p) * (1 - ease(b.win[1], b.win[1] + 0.03, p))
+    s += (b.side === 'right' ? -1 : 1) * w
+  }
+  s += -ease(OUTRO_AT - 0.03, OUTRO_AT + 0.005, p)
+  return Math.max(-1, Math.min(1, s))
+}
