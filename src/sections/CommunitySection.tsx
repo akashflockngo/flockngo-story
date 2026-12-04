@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react'
 import { BRAND_CONFIG } from '../config/brand'
 import { paintScreen, STAGES, SCREEN_W, SCREEN_H, type Assets } from '../three/screens'
+import { gsap } from '../config/gsap'
+import { useReveal, REVEAL_START } from '../hooks/useReveal'
+import { RevealWords } from '../components/RevealWords'
 
 /** What a community page holds, in the app's own words */
 const PARTS = [
@@ -57,18 +60,41 @@ const CommunityScreen: React.FC<{ scroll: number; label: string }> = ({ scroll, 
 }
 
 export const CommunitySection: React.FC = () => {
+  const ref = useRef<HTMLElement | null>(null)
+  useReveal(ref, (section) => {
+    // The two phones rise in, tilted slightly, the second just after the first
+    const phones = section.querySelectorAll('.cm-phone')
+    gsap.from(phones, {
+      y: 90,
+      rotation: (i) => (i ? 5 : -5),
+      autoAlpha: 0,
+      duration: 1.2,
+      ease: 'power3.out',
+      stagger: 0.18,
+      scrollTrigger: { trigger: phones[0], start: REVEAL_START, once: true },
+    })
+    // Then, while the section scrolls by, the lower phone drifts against the upper one
+    gsap.fromTo(
+      section.querySelector('.cm-drift'),
+      { y: 40 },
+      { y: -40, ease: 'none', scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true } },
+    )
+  })
+
   return (
-    <section id="community" className="relative bg-paper text-ink py-20 sm:py-28 lg:py-36 overflow-hidden">
+    <section id="community" ref={ref} className="relative bg-paper text-ink py-20 sm:py-28 lg:py-36 overflow-hidden">
       <div className="container-site">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
           <div className="lg:col-span-6 xl:col-span-5">
-            <h2 className="t-h2">A home page for your community.</h2>
-            <p className="t-lead text-ink-soft mt-6 max-w-lg">
+            <h2 className="t-h2" data-reveal="words">
+              <RevealWords text="A home page for your community." />
+            </h2>
+            <p className="t-lead text-ink-soft mt-6 max-w-lg" data-reveal>
               Every community on FlocknGo has its own page. Members open it to see what’s coming up, read the latest
               update and find the photos from the last outing.
             </p>
 
-            <dl className="mt-10 border-t border-line">
+            <dl className="mt-10 border-t border-line" data-reveal="stagger">
               {PARTS.map((p) => (
                 <div key={p.name} className="grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-4 border-b border-line">
                   <dt className="font-semibold">{p.name}</dt>
@@ -77,7 +103,7 @@ export const CommunitySection: React.FC = () => {
               ))}
             </dl>
 
-            <p className="mt-8 text-muted leading-relaxed max-w-lg">
+            <p className="mt-8 text-muted leading-relaxed max-w-lg" data-reveal>
               Setting one up takes a cover photo, a name, a location and a few interests. Make it public and anyone can
               find it and ask to join; an admin approves or declines. Keep it private and only the people you add get in.
             </p>
@@ -85,18 +111,22 @@ export const CommunitySection: React.FC = () => {
 
           <figure className="lg:col-span-6 xl:col-span-6 xl:col-start-7">
             <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 max-w-[32rem] mx-auto">
+              <div className="cm-phone">
               <CommunityScreen
                 scroll={0}
                 label="The Weekend Trekkers community page: cover, interests, name, description, member count, location and links."
               />
-              <div className="mt-12 sm:mt-20">
+              </div>
+              <div className="mt-12 sm:mt-20 cm-drift">
+                <div className="cm-phone">
                 <CommunityScreen
                   scroll={0.62}
                   label="Further down the same page: the members with their roles, the gallery, and the calendar with the Sunrise Trek."
                 />
+                </div>
               </div>
             </div>
-            <figcaption className="mt-6 text-sm text-muted text-center max-w-[32rem] mx-auto">
+            <figcaption className="mt-6 text-sm text-muted text-center max-w-[32rem] mx-auto" data-reveal>
               The top of a community page, and further down: members, gallery and calendar. Sample community.
             </figcaption>
           </figure>
