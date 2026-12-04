@@ -144,3 +144,103 @@ function button(c: Ctx, cx: number, cy: number, w: number, h: number, label: str
   txt(c, label, 0, (opts.size ?? 14.5) * 0.36, opts.size ?? 14.5, opts.color ?? '#fff', 700, 'center')
   c.restore()
 }
+
+// ---------- icons (nominal 20-unit box centred on cx,cy) ----------
+type IconKind = 'home' | 'people' | 'calendar' | 'bell' | 'person' | 'bars' | 'download' | 'plus' | 'minus' | 'chevR' | 'chevL' | 'chevD' | 'check' | 'pin' | 'link' | 'ext' | 'lock' | 'megaphone' | 'card' | 'bank'
+function icon(c: Ctx, kind: IconKind, cx: number, cy: number, size: number, color: string, lw = 1.7) {
+  const s = size / 20
+  c.save()
+  c.translate(cx, cy)
+  c.scale(s, s)
+  c.strokeStyle = color
+  c.fillStyle = color
+  c.lineWidth = lw / s
+  c.lineCap = 'round'
+  c.lineJoin = 'round'
+  c.beginPath()
+  switch (kind) {
+    case 'home':
+      c.moveTo(-9, 1); c.lineTo(0, -8); c.lineTo(9, 1)
+      c.moveTo(-6.5, -1); c.lineTo(-6.5, 8.5); c.lineTo(6.5, 8.5); c.lineTo(6.5, -1)
+      c.moveTo(-2.5, 8.5); c.lineTo(-2.5, 3); c.lineTo(2.5, 3); c.lineTo(2.5, 8.5)
+      break
+    case 'people':
+      c.arc(-3, -3.5, 3.6, 0, Math.PI * 2)
+      c.moveTo(-9.5, 8); c.arc(-3, 9, 6.5, Math.PI * 1.1, Math.PI * 1.9)
+      c.moveTo(4.5, -6.5); c.arc(6, -4.5, 3, Math.PI * 1.2, Math.PI * 2.6)
+      c.moveTo(9, 3); c.arc(7, 8, 4.5, Math.PI * 1.4, Math.PI * 1.9)
+      break
+    case 'calendar':
+      c.moveTo(-6, -8); c.lineTo(-6, -5); c.moveTo(6, -8); c.lineTo(6, -5)
+      c.moveTo(-9, -1.5); c.lineTo(9, -1.5)
+      break
+    case 'bell':
+      c.arc(0, -2, 6.5, Math.PI, 0)
+      c.lineTo(6.5, 3); c.lineTo(8.5, 6); c.lineTo(-8.5, 6); c.lineTo(-6.5, 3); c.closePath()
+      c.moveTo(-2.4, 9); c.arc(0, 9, 2.4, Math.PI, 0, true)
+      break
+    case 'person':
+      c.arc(0, -4, 4.6, 0, Math.PI * 2)
+      c.moveTo(-8.5, 9.5); c.arc(0, 11, 9, Math.PI * 1.15, Math.PI * 1.85)
+      break
+    case 'bars':
+      c.moveTo(-5, 7); c.lineTo(-5, -1); c.moveTo(0, 7); c.lineTo(0, -7); c.moveTo(5, 7); c.lineTo(5, 2)
+      break
+    case 'download':
+      c.moveTo(0, -8); c.lineTo(0, 3); c.moveTo(-4.5, -1.5); c.lineTo(0, 3); c.lineTo(4.5, -1.5)
+      c.moveTo(-7.5, 7.5); c.lineTo(7.5, 7.5)
+      break
+    case 'plus':
+      c.moveTo(-6.5, 0); c.lineTo(6.5, 0); c.moveTo(0, -6.5); c.lineTo(0, 6.5)
+      break
+    case 'minus':
+      c.moveTo(-6.5, 0); c.lineTo(6.5, 0)
+      break
+    case 'chevR': c.moveTo(-3, -6); c.lineTo(3.5, 0); c.lineTo(-3, 6); break
+    case 'chevL': c.moveTo(3, -6); c.lineTo(-3.5, 0); c.lineTo(3, 6); break
+    case 'chevD': c.moveTo(-5, -2.5); c.lineTo(0, 2.5); c.lineTo(5, -2.5); break
+    case 'check': c.moveTo(-6, 0.5); c.lineTo(-1.8, 5); c.lineTo(6.5, -4.5); break
+    case 'pin':
+      c.arc(0, -2.5, 5.2, Math.PI * 0.85, Math.PI * 0.15)
+      c.lineTo(0, 9); c.closePath()
+      break
+    case 'link':
+      c.moveTo(-2, 2); c.lineTo(2, -2)
+      c.moveTo(-1, -4.5); c.lineTo(2.5, -8); c.arc(5, -5.5, 3.5, Math.PI * 1.25, Math.PI * 0.25)
+      c.moveTo(1, 4.5); c.lineTo(-2.5, 8); c.arc(-5, 5.5, 3.5, Math.PI * 0.25, Math.PI * 1.25)
+      break
+    case 'ext':
+      c.moveTo(-3, -7); c.lineTo(-7, -7); c.lineTo(-7, 7); c.lineTo(7, 7); c.lineTo(7, 3)
+      c.moveTo(-1, 1); c.lineTo(7, -7); c.moveTo(1, -7); c.lineTo(7, -7); c.lineTo(7, -1)
+      break
+    case 'lock':
+      c.moveTo(-4.5, -1); c.lineTo(-4.5, -5); c.arc(0, -5, 4.5, Math.PI, 0); c.lineTo(4.5, -1)
+      break
+    case 'megaphone':
+      c.moveTo(-8, -3); c.lineTo(-3, -3); c.lineTo(6, -8); c.lineTo(6, 6); c.lineTo(-3, 1); c.lineTo(-8, 1); c.closePath()
+      c.moveTo(-5, 1); c.lineTo(-3.5, 7)
+      break
+    case 'card':
+      c.moveTo(-9, -2.5); c.lineTo(9, -2.5); c.moveTo(-5, 3.5); c.lineTo(-1, 3.5)
+      break
+    case 'bank':
+      c.moveTo(-9, -3); c.lineTo(0, -8.5); c.lineTo(9, -3); c.closePath()
+      c.moveTo(-6, -1); c.lineTo(-6, 5); c.moveTo(-2, -1); c.lineTo(-2, 5); c.moveTo(2, -1); c.lineTo(2, 5); c.moveTo(6, -1); c.lineTo(6, 5)
+      c.moveTo(-9, 7.5); c.lineTo(9, 7.5)
+      break
+  }
+  c.stroke()
+  if (kind === 'calendar') {
+    rr(c, -9, -7, 18, 16, 3.5)
+    c.stroke()
+  }
+  if (kind === 'lock') {
+    rr(c, -7, -1, 14, 10, 2.5)
+    c.fill()
+  }
+  if (kind === 'card') {
+    rr(c, -9, -7, 18, 14, 2.5)
+    c.stroke()
+  }
+  c.restore()
+}
