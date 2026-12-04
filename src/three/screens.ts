@@ -1218,3 +1218,114 @@ function joinedScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a, { time: MEMBER_TIME })
   bottomNav(c, 'Activities', '')
 }
+
+// =====================================================================================
+// COMMUNITY + END
+// =====================================================================================
+function communityScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const maxScroll = Math.max(0, (measured.community || 1500) - 612)
+  const scroll = maxScroll * curve(st, [[0, 0], [0.15, 0], [0.55, 0.62], [0.9, 1], [1, 1]])
+  measured.community = viewport(c, 100, 712, scroll, () => {
+    let y = 112
+    backLink(c, 'All communities', y)
+    y += 42
+    const top = y
+    card(c, 14, top, 332, 536, 22)
+    c.save()
+    rr(c, 14, top, 332, 170, 22)
+    c.clip()
+    cover(c, 14, top, 332, 170, 0)
+    c.restore()
+    let ty = top + 170 + 24
+    let tx = 30
+    ;['Adventure', 'Hiking', 'Outdoors', 'Plans'].forEach((t) => {
+      c.font = `500 11.5px ${FONT}`
+      const w = c.measureText(t).width + 22
+      rr(c, tx, ty - 14, w, 24, 12)
+      c.lineWidth = 1
+      c.strokeStyle = FIELD
+      c.stroke()
+      txt(c, t, tx + 11, ty + 2, 11.5, INK, 500)
+      tx += w + 7
+    })
+    ty += 26
+    const tl = wrap(c, `${COMMUNITY}: Trails, Peaks and Sunrises`, 300, 27, 800)
+    tl.forEach((l, i) => txt(c, l, 30, ty + 26 + i * 33, 27, INK, 800))
+    ty += tl.length * 33 + 18
+    ty = para(c, 'Weekend treks around Pune for people who love early starts, good company and a view at the top.', 30, ty + 4, 300, 13, MUTED, 500, 19)
+    txt(c, 'Read more', 30, ty + 8, 12, ORANGE_DK, 700)
+    ty += 30
+    icon(c, 'people', 38, ty + 4, 13, MUTED, 1.4)
+    txt(c, '9 members', 52, ty + 8, 12, MUTED, 600)
+    icon(c, 'pin', 140, ty + 4, 13, MUTED, 1.4)
+    txt(c, 'Pune', 154, ty + 8, 12, MUTED, 600)
+    txt(c, 'Created by Rohan Mehta', 30, ty + 30, 12, MUTED, 500)
+    txt(c, 'Discoverable community', 30, ty + 48, 12, MUTED, 500)
+    let sx = 30
+    ;['facebook.com', 'instagram.com', 'youtube.com'].forEach((t) => {
+      c.font = `500 11.5px ${FONT}`
+      const w = c.measureText(t).width + 34
+      if (sx + w > 330) return
+      rr(c, sx, ty + 62, w, 26, 13)
+      c.strokeStyle = FIELD
+      c.stroke()
+      icon(c, 'link', sx + 14, ty + 75, 11, MUTED, 1.3)
+      txt(c, t, sx + 24, ty + 79, 11.5, INK, 500)
+      sx += w + 6
+    })
+    y = top + 536 + 16
+    card(c, 14, y, 332, 396, 22)
+    txt(c, 'Members', 32, y + 40, 20, INK, 800)
+    c.font = `800 20px ${FONT}`
+    txt(c, '9', 32 + c.measureText('Members').width + 8, y + 40, 16, MUTED, 600)
+    rr(c, 254, y + 18, 74, 32, 16)
+    c.strokeStyle = FIELD
+    c.stroke()
+    txt(c, 'Show all 9', 291, y + 38, 12, INK, 600, 'center')
+    const people: Array<[string, string, string]> = [
+      ['RM', 'Rohan Mehta', 'Creator'],
+      ['NK', 'Neha Kulkarni', 'Admin'],
+      ['AS', 'Aarav Shah', 'Admin'],
+      ['AP', 'Asha Patil', ''],
+      ['KR', 'Kabir Rao', ''],
+      ['IN', 'Isha Nair', ''],
+    ]
+    const cols = ['#F9C9A0', '#C9DFD0', '#C7D2F4', '#F4C7DA', '#CDE7F0', '#FDE0B5']
+    people.forEach(([ini, nm, role], i) => {
+      const ry = y + 78 + i * 52
+      c.beginPath()
+      c.arc(52, ry + 14, 19, 0, Math.PI * 2)
+      c.fillStyle = cols[i]
+      c.fill()
+      txt(c, ini, 52, ry + 19, 13, INK, 700, 'center')
+      txt(c, nm, 80, ry + (role ? 11 : 18), 14, INK, 600)
+      if (role) txt(c, role, 80, ry + 28, 11.5, ORANGE_DK, 700)
+    })
+    y += 396 + 16
+    card(c, 14, y, 332, 68, 18)
+    txt(c, 'Gallery', 32, y + 30, 16, INK, 800)
+    txt(c, 'Photos and videos', 32, y + 50, 12, MUTED, 500)
+    icon(c, 'chevR', 324, y + 34, 13, MUTED, 1.7)
+    y += 68 + 16
+    card(c, 14, y, 332, 170, 22)
+    txt(c, 'Calendar and activities', 32, y + 38, 17, INK, 800)
+    rr(c, 32, y + 56, 296, 92, 16)
+    c.fillStyle = '#FFF8F1'
+    c.fill()
+    c.strokeStyle = '#F3DCC6'
+    c.stroke()
+    rr(c, 44, y + 68, 46, 50, 12)
+    c.fillStyle = PEACH
+    c.fill()
+    txt(c, 'Feb', 67, y + 85, 10.5, ORANGE_DK, 800, 'center')
+    txt(c, '13', 67, y + 109, 20, INK, 800, 'center')
+    txt(c, ACTIVITY, 102, y + 84, 14.5, INK, 700)
+    txt(c, '7 going', 102, y + 101, 11.5, MUTED, 500)
+    statusPill(c, 'Joined', 102, y + 112, ORANGE_DK, '#FFF1E3')
+    return y + 170 + 24
+  })
+  appHeader(c, a)
+  bottomNav(c, 'Communities')
+}
