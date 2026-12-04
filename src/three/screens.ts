@@ -19,3 +19,16 @@ type Ctx = CanvasRenderingContext2D
 export interface Assets {
   logo: HTMLImageElement | null
 }
+
+// ---------- palette (the app's theme tokens) ----------
+const ORANGE = '#FF8000'
+const ORANGE_DK = '#C85800' // --color-link
+const ACTIVE = '#E67300' // --color-brand-strong
+const PEACH = '#FFEBD9'
+const BG = '#F7F6FC'
+const INK = '#191714'
+const MUTED = '#77716A'
+const LINE = '#E0D9CE'
+const FIELD = '#D9D2C7'
+const SUCCESS = '#2F9E1F'
+const FONT = '"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
