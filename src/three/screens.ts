@@ -409,3 +409,33 @@ function dashedBox(c: Ctx, x: number, y: number, w: number, h: number, r: number
   c.stroke()
   c.setLineDash([])
 }
+
+/** a ridge-line illustration (vector, not a photo) used for cover images */
+function cover(c: Ctx, x: number, y: number, w: number, h: number, r = 14) {
+  c.save()
+  rr(c, x, y, w, h, r)
+  c.clip()
+  const g = c.createLinearGradient(0, y, 0, y + h)
+  g.addColorStop(0, '#F6A25A')
+  g.addColorStop(0.55, '#FBD7B0')
+  g.addColorStop(1, '#FDEBD8')
+  c.fillStyle = g
+  c.fillRect(x, y, w, h)
+  c.beginPath()
+  c.arc(x + w * 0.74, y + h * 0.3, h * 0.12, 0, Math.PI * 2)
+  c.fillStyle = 'rgba(255,248,235,0.9)'
+  c.fill()
+  const ridge = (col: string, pts: number[][]) => {
+    c.beginPath()
+    c.moveTo(x, y + h)
+    pts.forEach(([px, py]) => c.lineTo(x + px * w, y + py * h))
+    c.lineTo(x + w, y + h)
+    c.closePath()
+    c.fillStyle = col
+    c.fill()
+  }
+  ridge('#7F9A66', [[0, 0.62], [0.2, 0.42], [0.36, 0.6], [0.55, 0.34], [0.78, 0.6], [1, 0.46]])
+  ridge('#46633F', [[0, 0.8], [0.25, 0.6], [0.48, 0.78], [0.7, 0.58], [1, 0.8]])
+  ridge('#2F4A2E', [[0, 0.95], [0.3, 0.82], [0.6, 0.94], [0.85, 0.84], [1, 0.92]])
+  c.restore()
+}
