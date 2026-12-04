@@ -272,3 +272,49 @@ function statusBar(c: Ctx, dark = false, time = '9:41') {
   c.fillStyle = col
   c.fill()
 }
+
+/**
+ * The site's logo file is the light-on-dark variant. The real app (light UI) shows the dark variant,
+ * so recolour the grey/white strokes to ink once and keep the orange "n".
+ */
+const darkCache = new WeakMap<HTMLImageElement, HTMLCanvasElement>()
+function darkLogo(img: HTMLImageElement): HTMLCanvasElement {
+  let cv = darkCache.get(img)
+  if (!cv) {
+    const w = 640
+    const h = Math.round((w * img.naturalHeight) / img.naturalWidth)
+    cv = document.createElement('canvas')
+    cv.width = w
+    cv.height = h
+    const x = cv.getContext('2d')!
+    x.drawImage(img, 0, 0, w, h)
+    try {
+      const d = x.getImageData(0, 0, w, h)
+      const px = d.data
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2]
+        if (Math.abs(r - g) < 26 && Math.abs(g - b) < 26 && r > 80) {
+          px[i] = 25
+          px[i + 1] = 23
+          px[i + 2] = 20
+        }
+      }
+      x.putImageData(d, 0, 0)
+    } catch {
+      /* tainted canvas: keep the original colours */
+    }
+    darkCache.set(img, cv)
+  }
+  return cv
+}
+
+function logoAt(c: Ctx, a: Assets, x: number, y: number, h: number) {
+  const L = a.logo
+  if (L && L.naturalWidth) {
+    const w = (L.naturalWidth / L.naturalHeight) * h
+    c.drawImage(darkLogo(L), x, y, w, h)
+    return w
+  }
+  txt(c, 'FlocknGo', x, y + h * 0.8, h * 0.8, INK, 800)
+  return 80
+}
