@@ -362,3 +362,50 @@ function bottomNav(c: Ctx, active: Tab, badge = '99+') {
   c.fillStyle = '#111'
   c.fill()
 }
+
+function toggle(c: Ctx, x: number, y: number, on: number) {
+  rr(c, x, y, 46, 26, 13)
+  c.fillStyle = mix('#DAD3C8', ORANGE, on)
+  c.fill()
+  c.beginPath()
+  c.arc(x + 13 + 20 * on, y + 13, 10, 0, Math.PI * 2)
+  c.fillStyle = '#fff'
+  c.shadowColor = 'rgba(0,0,0,0.2)'
+  c.shadowBlur = 3
+  c.fill()
+  c.shadowBlur = 0
+}
+
+function field(c: Ctx, x: number, y: number, w: number, h: number, label: string, value: string, placeholder: string, focus = 0, opts: { calendar?: boolean; select?: boolean } = {}) {
+  rr(c, x, y, w, h, 13)
+  c.fillStyle = '#fff'
+  c.fill()
+  c.lineWidth = focus > 0.5 ? 1.8 : 1
+  c.strokeStyle = focus > 0.5 ? ORANGE : FIELD
+  c.stroke()
+  txt(c, label, x + 14, y + 17, 10.5, MUTED, 500)
+  if (value) {
+    txt(c, value, x + 14, y + h - 13, 14, INK, 500)
+    if (focus > 0.5) {
+      c.font = `500 14px ${FONT}`
+      const tw = c.measureText(value).width
+      c.fillStyle = ORANGE
+      c.fillRect(x + 15 + tw, y + h - 27, 1.5, 17)
+    }
+  } else {
+    txt(c, placeholder, x + 14, y + h - 13, 14, '#8D8998', 500)
+  }
+  if (opts.calendar) icon(c, 'calendar', x + w - 20, y + h - 21, 13, INK, 1.4)
+  if (opts.select) icon(c, 'chevD', x + w - 20, y + h - 21, 11, INK, 1.8)
+}
+
+function dashedBox(c: Ctx, x: number, y: number, w: number, h: number, r: number) {
+  rr(c, x, y, w, h, r)
+  c.fillStyle = PEACH
+  c.fill()
+  c.setLineDash([6, 5])
+  c.lineWidth = 1.6
+  c.strokeStyle = ORANGE
+  c.stroke()
+  c.setLineDash([])
+}
