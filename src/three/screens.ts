@@ -736,3 +736,77 @@ function scheduleScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a)
   bottomNav(c, 'Communities')
 }
+
+// =====================================================================================
+// MEMBER SCREENS (Asha's phone)
+// =====================================================================================
+const INVITE_TEXT = `Hello Asha,\nActivity “${ACTIVITY}” has been created for your flock ${COMMUNITY} by Rohan.\nYou may open the FlocknGo app to view the details and status.`
+
+function waIcon(c: Ctx, x: number, y: number, s: number) {
+  rr(c, x, y, s, s, s * 0.24)
+  c.fillStyle = '#25D366'
+  c.fill()
+  // speech bubble with handset
+  c.beginPath()
+  c.arc(x + s / 2, y + s / 2, s * 0.3, 0, Math.PI * 2)
+  c.lineWidth = s * 0.07
+  c.strokeStyle = '#fff'
+  c.stroke()
+  c.beginPath()
+  c.moveTo(x + s * 0.27, y + s * 0.76)
+  c.lineTo(x + s * 0.31, y + s * 0.64)
+  c.lineTo(x + s * 0.39, y + s * 0.72)
+  c.closePath()
+  c.fillStyle = '#fff'
+  c.fill()
+  for (let i = -1; i <= 1; i++) {
+    c.beginPath()
+    c.arc(x + s / 2 + i * s * 0.12, y + s / 2, s * 0.045, 0, Math.PI * 2)
+    c.fill()
+  }
+}
+
+/** Asha's lock screen: the FlocknGo message lands as a WhatsApp notification, and she taps it */
+function lockScreen(c: Ctx, st: number) {
+  const g = c.createLinearGradient(0, 0, 0, UH)
+  g.addColorStop(0, '#3A2A1F')
+  g.addColorStop(0.55, '#1C1612')
+  g.addColorStop(1, '#0E0C0B')
+  c.fillStyle = g
+  c.fillRect(0, 0, UW, UH)
+  statusBar(c, true, '')
+  icon(c, 'lock', 180, 72, 14, '#fff', 1.8)
+  txt(c, 'Saturday 6 February', 180, 118, 17, 'rgba(255,255,255,0.85)', 500, 'center')
+  txt(c, '9:36', 180, 200, 82, '#fff', 600, 'center')
+
+  const n = sm(0.06, 0.2, st)
+  if (n > 0) {
+    const press = Math.sin(Math.PI * sm(0.55, 0.75, st))
+    const y = 268 + (1 - n) * 36
+    c.save()
+    c.globalAlpha = n
+    c.translate(180, y + 56)
+    c.scale(1 - press * 0.03, 1 - press * 0.03)
+    c.translate(-180, -(y + 56))
+    rr(c, 12, y, 336, 112, 22)
+    c.fillStyle = mix('#ECE8E4', '#D8D3CE', press)
+    c.fill()
+    waIcon(c, 26, y + 16, 32)
+    txt(c, 'FlocknGo', 70, y + 30, 14.5, INK, 700)
+    txt(c, 'now', 334, y + 30, 12, '#6B655E', 500, 'right')
+    const body = `Activity “${ACTIVITY}” has been created for your flock ${COMMUNITY} by Rohan.`
+    wrap(c, body, 262, 13.5, 500).slice(0, 3).forEach((l, i) => txt(c, l, 70, y + 52 + i * 18.5, 13.5, '#2B2722', 500))
+    c.restore()
+    tap(c, 190, y + 64, clamp01((st - 0.52) / 0.26))
+  }
+  // lock-screen shortcuts
+  ;[56, 304].forEach((cx) => {
+    c.beginPath()
+    c.arc(cx, 700, 22, 0, Math.PI * 2)
+    c.fillStyle = 'rgba(255,255,255,0.14)'
+    c.fill()
+  })
+  rr(c, 125, 770, 110, 4, 2)
+  c.fillStyle = '#fff'
+  c.fill()
+}
