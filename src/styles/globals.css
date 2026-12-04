@@ -189,3 +189,10 @@ body {
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
 }
 .fx-hint-line { animation: fx-hint 2s ease-in-out infinite; }
+
+/* Chat bubbles in the "chaos" chapter */
+.chat-bubble {
+  background: #262420;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  will-change: transform, opacity;
+}
