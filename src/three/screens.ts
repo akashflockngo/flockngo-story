@@ -596,3 +596,88 @@ function homeScreen(c: Ctx, a: Assets, st: number) {
   appHeader(c, a)
   bottomNav(c, 'Home')
 }
+
+function createScreen(c: Ctx, a: Assets, st: number) {
+  c.fillStyle = BG
+  c.fillRect(0, 0, UW, UH)
+  const maxScroll = Math.max(0, (measured.create || 1230) - 636)
+  const scroll = maxScroll * curve(st, [[0, 0], [0.2, 0], [0.34, 0.2], [0.47, 0.32], [0.6, 0.62], [0.8, 0.86], [0.9, 1], [1, 1]])
+  const name = typed(NAME_TYPED, 0.07, 0.2, st)
+  const loc = typed('Pune', 0.36, 0.44, st)
+  const coverOn = sm(0.03, 0.06, st)
+  const interests = sm(0.58, 0.62, st)
+  const pub = sm(0.7, 0.75, st)
+  const pay = sm(0.86, 0.9, st)
+  measured.create = viewport(c, 100, 636, scroll, () => {
+    let y = 112
+    backLink(c, 'All communities', y)
+    txt(c, 'Create community', 18, y + 72, 30, INK, 800)
+    y = para(c, 'Add the details below to set up your community. You can add members right after.', 18, y + 100, 320, 13.5, MUTED, 500, 20)
+    const c1 = y + 12
+    card(c, 14, c1, 332, 446, 22)
+    txt(c, 'Basic details', 34, c1 + 40, 20, INK, 800)
+    if (coverOn > 0.5) cover(c, 34, c1 + 58, 292, 98)
+    else {
+      dashedBox(c, 34, c1 + 58, 292, 98, 14)
+      icon(c, 'plus', 180, c1 + 88, 18, ORANGE_DK, 1.8)
+      txt(c, 'Add a cover picture', 180, c1 + 120, 13, ORANGE_DK, 700, 'center')
+      txt(c, 'A wide photo works best', 180, c1 + 138, 12, MUTED, 500, 'center')
+    }
+    field(c, 34, c1 + 176, 292, 50, 'Community name', name, '', name.length > 0 && name.length < NAME_TYPED.length ? 1 : 0)
+    rr(c, 34, c1 + 238, 292, 94, 13)
+    c.fillStyle = '#fff'
+    c.fill()
+    c.lineWidth = 1
+    c.strokeStyle = FIELD
+    c.stroke()
+    txt(c, 'Community description (optional)', 48, c1 + 255, 10.5, MUTED, 500)
+    txt(c, 'What is this community about?', 48, c1 + 278, 14, '#8D8998', 500)
+    txt(c, '0/20000', 326, c1 + 350, 11, MUTED, 500, 'right')
+    field(c, 34, c1 + 364, 292, 50, 'Location', loc, 'City or area', loc.length > 0 && loc.length < 4 ? 1 : 0)
+    txt(c, 'Use my current location', 34, c1 + 436, 13, ORANGE_DK, 700)
+    const c2 = c1 + 446 + 16
+    card(c, 14, c2, 332, 338, 22)
+    txt(c, 'Other details', 34, c2 + 40, 20, INK, 800)
+    rr(c, 34, c2 + 58, 292, 56, 14)
+    c.lineWidth = 1
+    c.strokeStyle = interests > 0.5 ? ORANGE : FIELD
+    c.stroke()
+    txt(c, 'Add interests', 50, c2 + 82, 14, INK, 700)
+    txt(c, interests > 0.5 ? 'Hiking, Trekking, Camping' : 'Pick at least 3', 50, c2 + 101, 12.5, MUTED, 500)
+    icon(c, 'chevR', 308, c2 + 86, 13, INK, 1.7)
+    txt(c, 'Public community', 34, c2 + 146, 14, INK, 700)
+    para(c, 'Anyone can find this community and ask to join; an admin approves or declines. Turn it off to keep the community private.', 34, c2 + 166, 240, 12, MUTED, 500, 16.5)
+    toggle(c, 282, c2 + 160, pub)
+    txt(c, 'Social links', 34, c2 + 262, 14, INK, 700)
+    field(c, 34, c2 + 274, 232, 50, 'Add a link', '', 'Paste a link to a social page')
+    rr(c, 276, c2 + 274, 50, 50, 13)
+    c.fillStyle = '#fff'
+    c.fill()
+    c.strokeStyle = FIELD
+    c.stroke()
+    icon(c, 'plus', 301, c2 + 299, 15, INK, 1.7)
+    const c3 = c2 + 338 + 16
+    card(c, 14, c3, 332, 150, 22)
+    txt(c, 'Payment gateway', 34, c3 + 40, 20, INK, 800)
+    txt(c, 'Collect online payments with', 34, c3 + 68, 14, INK, 700)
+    txt(c, 'Razorpay', 34, c3 + 86, 14, INK, 700)
+    toggle(c, 282, c3 + 64, pay)
+    para(c, 'Needed to take paid entries for activities. You can also set it up later from Edit community.', 34, c3 + 108, 280, 12, MUTED, 500, 16.5)
+    return c3 + 150 + 20
+  })
+  c.fillStyle = 'rgba(255,255,255,0.97)'
+  c.fillRect(0, 636, UW, 74)
+  c.fillStyle = LINE
+  c.fillRect(0, 636, UW, 1)
+  const need: string[] = []
+  if (name.length < NAME_TYPED.length) need.push('community name')
+  if (loc.length < 4) need.push('location')
+  if (interests < 0.5) need.push('3 more interests')
+  const bar = need.length ? `Still needed: ${need.join(', ')}.` : 'Everything is set. You can add members right after.'
+  const lines = wrap(c, bar, 320, 12, 500)
+  lines.slice(0, 2).forEach((l, i) => txt(c, l, 18, 653 + i * 15, 12, MUTED, 500))
+  button(c, 180, 688, 324, 34, 'Create community', sm(0.93, 0.99, st), { r: 12, size: 14 })
+  tap(c, 200, 688, clamp01((st - 0.92) / 0.08))
+  appHeader(c, a)
+  bottomNav(c, 'Communities')
+}
