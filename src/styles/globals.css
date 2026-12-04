@@ -158,3 +158,18 @@ body {
 }
 @media (min-width: 640px) { .container-site { padding-inline: 2rem; } }
 @media (min-width: 1024px) { .container-site { padding-inline: 3rem; } }
+
+/* Phone frame around the app screens drawn in the Community section */
+.device {
+  position: relative;
+  border-radius: 2.25rem;
+  padding: 0.5rem;
+  background: #1A1816;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 30px 60px -28px rgba(25, 23, 20, 0.55);
+}
+.device > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.8rem;
+}
