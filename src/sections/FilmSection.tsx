@@ -177,23 +177,45 @@ export const FilmSection: React.FC = () => {
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
 
-    import('../three/filmWorld')
-      .then(({ createFilmWorld }) => {
-        if (disposed) return
-        world = createFilmWorld(canvas, { logoSrc: BRAND_CONFIG.assets.logo, lowPower: !isDesktop, shift: phoneShift })
-        if (!world) {
-          setWebglFailed(true)
-          return
-        }
-        resize()
-        start()
-      })
-      .catch(() => {
-        if (!disposed) setWebglFailed(true)
-      })
+    // Building the 3D world takes the main thread for a moment, which would stall the hero's opening walk.
+    // So it is built once the page has settled (after the opening, when the browser is idle), or straight away
+    // if the visitor reaches the film first.
+    let requested = false
+    let idleId = 0
+    const loadWorld = () => {
+      if (requested || disposed) return
+      requested = true
+      stopWaiting()
+      import('../three/filmWorld')
+        .then(({ createFilmWorld }) => {
+          if (disposed) return
+          world = createFilmWorld(canvas, { logoSrc: BRAND_CONFIG.assets.logo, lowPower: !isDesktop, shift: phoneShift })
+          if (!world) {
+            setWebglFailed(true)
+            return
+          }
+          resize()
+          start()
+        })
+        .catch(() => {
+          if (!disposed) setWebglFailed(true)
+        })
+    }
+    const near = new IntersectionObserver(([entry]) => entry.isIntersecting && loadWorld(), { rootMargin: '25% 0px' })
+    const settle = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(() => loadWorld(), { timeout: 1500 })
+      else loadWorld()
+    }, 2600)
+    const stopWaiting = () => {
+      near.disconnect()
+      window.clearTimeout(settle)
+      if (idleId) window.cancelIdleCallback(idleId)
+    }
+    near.observe(section)
 
     const disposeWorld = () => {
       disposed = true
+      stopWaiting()
       world?.dispose()
       world = null
     }
