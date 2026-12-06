@@ -15,11 +15,14 @@ export const FinalBrandSection: React.FC = () => {
       className="relative flex flex-col min-h-[100svh] lg:min-h-[80svh] lg:justify-center bg-night text-white overflow-hidden"
     >
       {/* The photo fills the section on every screen; phones and tablets get a crop centred on the fire */}
-      <BackdropPhoto
-        src={BRAND_CONFIG.assets.campfire}
-        photo={BRAND_CONFIG.assets.campfirePhoto}
-        className="object-[50%_100%] lg:object-[50%_70%]"
-      />
+      {/* Drifts a little against the mouse or the tilt of the phone, drawn slightly larger so no edge shows */}
+      <div className="absolute inset-0 depth [--depth:-14px] scale-[1.05]">
+        <BackdropPhoto
+          src={BRAND_CONFIG.assets.campfire}
+          photo={BRAND_CONFIG.assets.campfirePhoto}
+          className="object-[50%_100%] lg:object-[50%_70%]"
+        />
+      </div>
       {/*
         Legibility shade. Phones and tablets: the text sits in the night sky at the top, the group stays clear below.
         Wide screens: the text sits over the left side.

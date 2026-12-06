@@ -59,29 +59,31 @@ export const WhatsAppSection: React.FC = () => {
       <div className="container-site grid lg:grid-cols-12 gap-14 lg:gap-12 items-center">
         {/* The chat, as a member sees it */}
         <div className="lg:col-span-5 order-2 lg:order-1">
-          <div data-reveal className="mx-auto max-w-[26rem] rounded-[1.75rem] overflow-hidden bg-wa-bg text-wa-text shadow-[0_30px_60px_-30px_rgba(25,23,20,0.6)]">
-            <div className="flex items-center gap-3 px-5 py-4 bg-wa-head">
-              <img src="/favicon.png" alt="" className="w-9 h-9 rounded-full bg-white p-1 object-contain" width={36} height={36} />
-              <div className="leading-tight">
-                <p className="font-semibold">FlocknGo</p>
-                <p className="text-xs text-wa-meta">Business account</p>
+          <div className="depth-tilt [--tilt:5deg]">
+            <div data-reveal className="mx-auto max-w-[26rem] rounded-[1.75rem] overflow-hidden bg-wa-bg text-wa-text shadow-[0_30px_60px_-30px_rgba(25,23,20,0.6)]">
+              <div className="flex items-center gap-3 px-5 py-4 bg-wa-head">
+                <img src="/favicon.png" alt="" className="w-9 h-9 rounded-full bg-white p-1 object-contain" width={36} height={36} />
+                <div className="leading-tight">
+                  <p className="font-semibold">FlocknGo</p>
+                  <p className="text-xs text-wa-meta">Business account</p>
+                </div>
               </div>
+              <ol className="wa-list px-4 py-5 space-y-3" aria-label="Example messages from FlocknGo">
+                {MESSAGES.map((m) => (
+                  <li key={m.time} className="wa-msg max-w-[88%] rounded-lg rounded-tl-sm bg-wa-bubble">
+                    <div className="px-3.5 pt-2.5 pb-1.5 text-[0.9rem] leading-relaxed">
+                      {m.body.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                      <p className="text-right text-[0.7rem] text-wa-meta mt-0.5">{m.time}</p>
+                    </div>
+                    {m.cta && (
+                      <p className="border-t border-white/10 py-2 text-center text-sm font-semibold text-wa-link">{m.cta}</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="wa-list px-4 py-5 space-y-3" aria-label="Example messages from FlocknGo">
-              {MESSAGES.map((m) => (
-                <li key={m.time} className="wa-msg max-w-[88%] rounded-lg rounded-tl-sm bg-wa-bubble">
-                  <div className="px-3.5 pt-2.5 pb-1.5 text-[0.9rem] leading-relaxed">
-                    {m.body.map((line) => (
-                      <p key={line}>{line}</p>
-                    ))}
-                    <p className="text-right text-[0.7rem] text-wa-meta mt-0.5">{m.time}</p>
-                  </div>
-                  {m.cta && (
-                    <p className="border-t border-white/10 py-2 text-center text-sm font-semibold text-wa-link">{m.cta}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
 

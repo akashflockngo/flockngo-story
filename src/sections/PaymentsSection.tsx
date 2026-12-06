@@ -75,30 +75,32 @@ export const PaymentsSection: React.FC = () => {
 
           {/* The order summary, as it looks in the app */}
           <div className="lg:col-span-5 lg:col-start-8">
-            <div
-              className="pay-card rounded-3xl bg-paper text-ink p-6 sm:p-8 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
-              role="img"
-              aria-label="Order summary in the FlocknGo app: Sunrise Trek, entry times one, 1,200 rupees, total 1,200 rupees, and a button to pay 1,200 rupees."
-            >
-              <p className="text-sm text-muted">Weekend Trekkers</p>
-              <p className="text-2xl font-bold tracking-[-0.02em] mt-1">Sunrise Trek</p>
-              <p className="mt-6 text-lg font-bold">Order summary</p>
-              <div className="mt-3 flex justify-between text-[0.95rem]">
-                <span>Entry × 1</span>
-                <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
+            <div className="depth-tilt [--tilt:5deg]">
+              <div
+                className="pay-card rounded-3xl bg-paper text-ink p-6 sm:p-8 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
+                role="img"
+                aria-label="Order summary in the FlocknGo app: Sunrise Trek, entry times one, 1,200 rupees, total 1,200 rupees, and a button to pay 1,200 rupees."
+              >
+                <p className="text-sm text-muted">Weekend Trekkers</p>
+                <p className="text-2xl font-bold tracking-[-0.02em] mt-1">Sunrise Trek</p>
+                <p className="mt-6 text-lg font-bold">Order summary</p>
+                <div className="mt-3 flex justify-between text-[0.95rem]">
+                  <span>Entry × 1</span>
+                  <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
+                </div>
+                <div className="mt-2 flex justify-between text-[0.95rem] text-muted">
+                  <span>Early bird discount</span>
+                  <span>None</span>
+                </div>
+                <div className="mt-4 pt-4 border-t border-line flex justify-between font-bold">
+                  <span>Total</span>
+                  <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
+                </div>
+                <div className="pay-btn mt-7 rounded-xl bg-brand text-white text-center font-semibold py-3.5">
+                  Pay <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
+                </div>
+                <p className="mt-3 text-center text-xs text-muted">UPI, card or net banking, through Razorpay</p>
               </div>
-              <div className="mt-2 flex justify-between text-[0.95rem] text-muted">
-                <span>Early bird discount</span>
-                <span>None</span>
-              </div>
-              <div className="mt-4 pt-4 border-t border-line flex justify-between font-bold">
-                <span>Total</span>
-                <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
-              </div>
-              <div className="pay-btn mt-7 rounded-xl bg-brand text-white text-center font-semibold py-3.5">
-                Pay <span className="pay-amt tabular-nums">{rupees(AMOUNT)}</span>
-              </div>
-              <p className="mt-3 text-center text-xs text-muted">UPI, card or net banking, through Razorpay</p>
             </div>
             <p className="mt-4 text-sm text-night-muted" data-reveal data-reveal-delay="0.4">Example order. The amounts are made up.</p>
           </div>

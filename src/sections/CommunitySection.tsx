@@ -53,7 +53,8 @@ const CommunityScreen: React.FC<{ scroll: number; label: string }> = ({ scroll, 
   }, [scroll])
 
   return (
-    <div className="device">
+    // Leans toward the mouse, or with the tilt of the phone
+    <div className="device depth-tilt [--tilt:8deg]">
       <canvas ref={ref} width={SCREEN_W} height={SCREEN_H} role="img" aria-label={label} className="block w-full h-auto rounded-[1.8rem]" />
     </div>
   )

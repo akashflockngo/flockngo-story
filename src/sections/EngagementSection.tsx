@@ -57,15 +57,17 @@ export const EngagementSection: React.FC = () => {
     <section id="engagement" ref={ref} className="relative bg-paper text-ink">
       <div className="grid lg:grid-cols-2">
         <div className="eg-frame relative overflow-hidden min-h-[22rem] sm:min-h-[28rem] lg:min-h-full">
-          <img
-            src={BRAND_CONFIG.assets.memories}
-            alt="A group of friends raising cups on a mountain top at sunset"
-            width={1200}
-            height={896}
-            loading="lazy"
-            decoding="async"
-            className="eg-photo absolute inset-x-0 -top-[4%] w-full h-[108%] object-cover"
-          />
+          <div className="absolute inset-0 depth [--depth:-12px] scale-[1.06]">
+            <img
+              src={BRAND_CONFIG.assets.memories}
+              alt="A group of friends raising cups on a mountain top at sunset"
+              width={1200}
+              height={896}
+              loading="lazy"
+              decoding="async"
+              className="eg-photo absolute inset-x-0 -top-[4%] w-full h-[108%] object-cover"
+            />
+          </div>
         </div>
 
         <div className="px-5 sm:px-8 lg:px-16 xl:px-20 py-20 sm:py-24 lg:py-32">
