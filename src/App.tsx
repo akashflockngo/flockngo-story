@@ -5,6 +5,7 @@ import { HeroSection } from './sections/HeroSection'
 import { FilmSection } from './sections/FilmSection'
 import { ChaosToClarity } from './sections/ChaosToClarity'
 import { useCinematicFX } from './hooks/useCinematicFX'
+import { useMotionInput } from './hooks/useMotionInput'
 import { CommunitySection } from './sections/CommunitySection'
 import { ActivitySection } from './sections/ActivitySection'
 import { WhatsAppSection } from './sections/WhatsAppSection'
@@ -15,6 +16,7 @@ import { ScrollTrigger } from './config/gsap'
 
 export const App: React.FC = () => {
   useCinematicFX()
+  useMotionInput()
 
   useEffect(() => {
     // Pinned chapters measure the page once everything has mounted. ScrollTrigger handles
